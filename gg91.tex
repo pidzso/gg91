@@ -1,0 +1,681 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{compresult}[theorem]{Computational result}
+
+\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\iu}{\mathrm{i}}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\title{Closed saddle connections on right prisms over regular polygons}
+\author{Bal\'azs Pej\'o\\[2pt] {\small CrySyS Lab, Budapest University of Technology and Economics, Budapest, Hungary}\\ {\small\texttt{pejo@crysys.hu}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A closed saddle connection on a convex polyhedron is a geodesic on its surface that starts and ends at the same vertex and passes through no other vertex. Let $P(n,h)$ be the right prism of height $h$ over the regular $n$-gon of side $1$. We prove that for $n\ge 3$ and $h>0$ the surface of $P(n,h)$ has a closed saddle connection if and only if $(n,h)$ is neither $(4,1)$, the cube, nor $(4,2)$, the $1\times1\times2$ box. This answers a question of Gong, Lin and Sanchez, who observed the case of odd $n\ge5$ at unit height and asked about even $n$, and extends the answer to all $n$ and all heights. The connections come from explicit families of face sequences, analysed by hand, which cover small heights, large heights, the triangular prism, the boxes, and all heights for odd $n\ge19$ and even $n\ge60$. For odd $5\le n\le17$ and even $6\le n\le58$ the remaining bounded range of heights is covered by chains of face sequences certified by interval arithmetic, and the non-existence on the $1\times1\times2$ box is an exact finite computation with a square-tiled surface. At unit height no computer is needed: existence is proved by hand and the cube is known.
+\end{abstract}
+
+\noindent\textbf{Keywords:} closed saddle connection, geodesic, flat surface, polyhedron, prism, square-tiled surface, computer-assisted proof.
+
+\noindent\textbf{MSC 2020:} 52B10 (primary); 53C22, 51M20, 37E35 (secondary).
+
+\section{Introduction}
+
+For $n\ge3$ and $h>0$ let $P(n,h)$ be the right prism of height $h$ over the regular $n$-gon of side $1$: two regular $n$-gons of side $1$ joined by $n$ rectangles of size $1\times h$. Every right prism over a regular polygon is similar to exactly one $P(n,h)$, and $P(n,1)$ is the right regular $n$-prism with unit edges. The surface of $P(n,h)$ is flat away from the $2n$ vertices, and the total angle around each vertex is less than $2\pi$; the vertices are the cone points of this flat metric. A \emph{saddle connection} is a geodesic of this metric between cone points with no cone point in its interior, and a \emph{closed saddle connection} is one that starts and ends at the same vertex. A geodesic that reaches a vertex cannot be continued, so a closed saddle connection is a geodesic that leaves a vertex and comes back to it without meeting any other vertex on the way.
+
+For the Platonic solids the question whether such geodesics exist is settled. Athreya and Aulicino found a closed saddle connection on the dodecahedron \cite{AA}. That the tetrahedron, the octahedron, the cube and the icosahedron have none was first proved by Davis, Dods, Traub and Yang for the tetrahedron and the cube \cite{DDTY} and by Fuchs, who added the octahedron and the icosahedron \cite{Fu}. Athreya, Aulicino and Hooper gave another proof and showed that the dodecahedron has exactly $31$ closed saddle connections up to affine automorphisms of the translation cover \cite{AAH}, and Troubetzkoy gave a short proof based on symmetry for the four solids other than the dodecahedron \cite{Tr}.
+
+Gong, Lin and Sanchez study the translation surfaces obtained by unfolding the prisms $P(n,1)$ \cite{GLS}. Here a translation surface is a surface glued from polygons in the plane along pairs of parallel edges by translations, and the unfolding is a finite branched cover of the surface of the prism on which the flat metric becomes a translation surface. They show that the unfolding is a lattice surface if and only if $n=4$. In a remark they observe that for odd $n\ge 5$ the prism $P(n,1)$ has a closed saddle connection, running from the lowest to the highest point of a net of the prism (a planar layout of its faces). They close the remark by saying that it would be interesting to see if ``such a path exists on a right regular prism for even $n\geq 5$''. For even $n$ this means $n\ge 6$.
+
+We answer this question and extend the answer to all $n\ge3$ and all heights.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge3$ and $h>0$. The surface of $P(n,h)$ has a closed saddle connection if and only if $(n,h)\ne(4,1)$ and $(n,h)\ne(4,2)$.
+\end{theorem}
+
+The prism $P(4,1)$ is the cube, for which the absence of closed saddle connections is known \cite{AAH,DDTY,Fu,Tr}, and $P(4,2)$ is the $1\times1\times2$ box. At unit height the existence part needs no computer.
+
+We label the bottom vertices by $b_0,\dots,b_{n-1}$ in cyclic order, the top vertex above $b_j$ by $t_j$, the bottom and top faces by $B$ and $T$, and the rectangle with bottom edge $b_jb_{j+1}$ by $S_j$ (Section~\ref{sec:setting} and Figure~\ref{fig:net}). A closed saddle connection is described by the list of faces it crosses.
+
+\begin{corollary}\label{cor:unit}
+The prism $P(n,1)$ has a closed saddle connection if and only if $n\ne4$. A closed saddle connection at $b_0$ crosses, in order, the faces
+\begin{itemize}
+\item $S_0,S_1,S_2,T,S_0$ if $n=3$;
+\item $B,S_m,T,S_0$ if $n=2m+1\ge5$;
+\item $S_0,T,S_1,S_2,S_3,S_4,S_5$ if $n=6$, and $B,S_1,S_2,T,S_3,S_4,S_5,S_6,S_7$ if $n=8$;
+\item $B,S_{m-1},T,S_{n-1},B,S_m,S_{m-1},T,S_0,B,S_m,T,S_0$ if $n=2m\ge10$.
+\end{itemize}
+\end{corollary}
+
+The proof of Corollary~\ref{cor:unit} is given in Section~\ref{sec:proof}; all four cases are proved by hand. The shortest closed saddle connections at unit height for $n\le16$, $n\ne4$, are listed in Section~\ref{sec:shortest}.
+
+\paragraph{Outline.} A \emph{face sequence} is a list of faces in which consecutive faces share an edge. Laying its faces out in the plane, each attached to the previous one along their common edge, gives the \emph{development} of the sequence, and the sequence carries a closed saddle connection if the straight segment between the two copies of $b_0$ in the development crosses every glued edge in its interior (Lemma~\ref{lem:criterion}). For a fixed sequence each of these conditions says that two polynomials of degree at most $2$ in $h$ have opposite signs. The existence part of Theorem~\ref{thm:main} is proved by hand for the following pairs $(n,h)$.
+\begin{itemize}
+\item Small heights (Section~\ref{sec:small}): a family $O$ of face sequences works for odd $n\ge5$ and $0<h<1/(2\sin\frac{\pi}{2n})$, and a family $F$ works for even $n\ge4$ and $0<h<h_F(n)$, where $h_F(n)=n/(3\pi)+O(1/n)$ is explicit.
+\item Large heights (Section~\ref{sec:large}): two families $G$ and $K$, with two integer parameters each, have explicit ranges of validity, and for $n\ge4$ some member of $G$ works whenever $h>H_n=(n-1)\sin\frac{2\pi}{n}$, and $H_n<2\pi$.
+\item The ranges of the first two items overlap for odd $n\ge19$ and even $n\ge60$ (Section~\ref{sec:middle}).
+\item The triangular prism, for every $h>0$ (Section~\ref{sec:triangular}), and the boxes $P(4,h)$ for $h\notin\{1,2\}$ (Section~\ref{sec:boxes}).
+\end{itemize}
+Two parts are computer-assisted. For odd $5\le n\le17$ and even $6\le n\le58$ the interval between the small-height range and $H_n$ is covered by a finite chain of face sequences, each certified on a closed interval of heights by interval arithmetic (Section~\ref{sec:middle}). The non-existence on the $1\times1\times2$ box is reduced to a finite exact computation with a square-tiled translation surface that covers it (Section~\ref{sec:boxes}); the same computation reproduces the result for the cube. Section~\ref{sec:proof} assembles the proof, Section~\ref{sec:shortest} lists the shortest connections at unit height, Section~\ref{sec:remarks} contains remarks and open questions, and Section~\ref{sec:computation} describes the computations and a partial formalization in Lean.
+
+\section{Setting and the criterion}\label{sec:setting}
+
+Throughout, $n\ge 3$, $h>0$ and $\theta=\pi/n$. The bottom vertices of $P(n,h)$ are $b_0,\dots,b_{n-1}$ in cyclic order and $t_j$ is the top vertex above $b_j$; indices are taken modulo $n$. The faces are the bottom $n$-gon $B$, the top $n$-gon $T$, and the rectangles $S_j=b_jb_{j+1}t_{j+1}t_j$ with $|b_jb_{j+1}|=1$ and $|b_jt_j|=h$. Seen from outside the prism, the boundary of $T$ runs counterclockwise through $t_0,t_1,\dots,t_{n-1}$, the boundary of $B$ through $b_0,b_{n-1},\dots,b_1$, and the boundary of $S_j$ through $b_j,b_{j+1},t_{j+1},t_j$. The interior angles are $\pi-2\theta$ in the $n$-gons and $\pi/2$ in the rectangles, so the total angle at every vertex is $2\pi-2\theta$. Figure~\ref{fig:net} shows a net of $P(6,h)$ with these labels. The rotations of the prism about its axis and the reflection in its middle plane act transitively on the vertices, so $P(n,h)$ has a closed saddle connection if and only if it has one at $b_0$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15,face/.style={draw=black!70,thin,fill=black!4},lab/.style={font=\scriptsize,inner sep=1.5pt}]
+\def\hh{0.75}
+\foreach \k in {0,...,5} {\draw[face] (\k,0) rectangle (\k+1,\hh); \node at (\k+0.5,\hh/2) {\small $S_{\k}$};}
+\draw[face] (0,\hh) -- (1,\hh) -- (1.5,\hh+0.866) -- (1,\hh+1.732) -- (0,\hh+1.732) -- (-0.5,\hh+0.866) -- cycle;
+\draw[face] (0,0) -- (-0.5,-0.866) -- (0,-1.732) -- (1,-1.732) -- (1.5,-0.866) -- (1,0) -- cycle;
+\node at (0.5,\hh+0.866) {$T$};
+\node at (0.5,-0.866) {$B$};
+\draw[very thick] (0,0) -- (0,\hh);
+\draw[very thick] (6,0) -- (6,\hh);
+\node[lab,above right] at (0,0) {$b_0$};
+\node[lab,above left] at (1,0) {$b_1$};
+\node[lab,below right] at (0,\hh) {$t_0$};
+\node[lab,below left] at (1,\hh) {$t_1$};
+\foreach \k in {2,...,5} {\node[lab,below] at (\k,0) {$b_{\k}$}; \node[lab,above] at (\k,\hh) {$t_{\k}$};}
+\node[lab,below] at (6,0) {$b_0$};
+\node[lab,above] at (6,\hh) {$t_0$};
+\node[lab,right] at (1.5,\hh+0.866) {$t_2$};
+\node[lab,above right] at (1,\hh+1.732) {$t_3$};
+\node[lab,above left] at (0,\hh+1.732) {$t_4$};
+\node[lab,left] at (-0.5,\hh+0.866) {$t_5$};
+\node[lab,right] at (1.5,-0.866) {$b_2$};
+\node[lab,below right] at (1,-1.732) {$b_3$};
+\node[lab,below left] at (0,-1.732) {$b_4$};
+\node[lab,left] at (-0.5,-0.866) {$b_5$};
+\end{tikzpicture}
+\caption{A net of $P(6,h)$ seen from outside, drawn for $h=0.75$: the rectangles $S_0,\dots,S_5$ in a row, with $T$ attached to $S_0$ along $t_0t_1$ and $B$ attached to $S_0$ along $b_0b_1$. The two thick edges are the same edge $b_0t_0$ of the prism.}
+\label{fig:net}
+\end{figure}
+
+A \emph{face sequence} is a list $f_0,f_1,\dots,f_N$ of faces ($N\ge 1$) such that $f_{i-1}$ and $f_i$ are distinct and share an edge $e_i$, and $f_{i-1}\ne f_{i+1}$ for $0<i<N$; we use only sequences in which $b_0$ is a vertex of $f_0$ and of $f_N$. A face may occur several times in the list, but not twice in a row and not at the positions $i-1$ and $i+1$. Two faces of $P(n,h)$ share at most one edge, so $e_i$ is determined by $f_{i-1}$ and $f_i$. Every edge lies on exactly two faces and $f_{i-1}\ne f_{i+1}$, so $e_i\ne e_{i+1}$. We call $e_i$ the $i$-th \emph{glued edge} and the passage from $f_{i-1}$ to $f_i$ through $e_i$ the $i$-th \emph{crossing}.
+
+A \emph{development} of the sequence consists of isometries $\varphi_i$ from $f_i$ onto convex polygons $\Pi_i\subset\mathbb{C}$ such that $\varphi_{i-1}=\varphi_i$ on $e_i$ and $\Pi_{i-1}$, $\Pi_i$ lie on opposite sides of the line through $\varphi_i(e_i)$. Once $\varphi_0$ is chosen, each $\varphi_i$ is determined by its values on $e_i$ and the side condition, so the development is unique up to an isometry of the plane. We take $\varphi_0$ orientation preserving for the orientation seen from outside; then so is every $\varphi_i$, and the boundary of each $\Pi_i$ is traversed counterclockwise in the cyclic order given above. In particular, the glued edge $e_i$ is traversed in opposite directions in $\Pi_{i-1}$ and $\Pi_i$, and along the boundary of $\Pi_i$ the direction turns left by $2\theta$ at a corner of an $n$-gon and by $\pi/2$ at a corner of a rectangle. We write $v$ also for the image of a vertex $v$ in the polygon under consideration. Let $A=\varphi_0(b_0)$ and $E=\varphi_N(b_0)$, and write $\Delta(z,w)=\Img(\ov{z}\,w)=z_xw_y-z_yw_x$, so that $\Delta(z,w)$ is positive or negative according as $w$ lies to the left or to the right of the vector $z$.
+
+\begin{lemma}[criterion]\label{lem:criterion}
+Let $f_0,\dots,f_N$ be a face sequence, $A\ne E$, $D=E-A$, and suppose that for every $i=1,\dots,N$ the two endpoints $x_i,y_i$ of $\varphi_i(e_i)$ satisfy
+\begin{equation}\label{eq:sep}
+\Delta(D,x_i-A)\,\Delta(D,y_i-A)<0 .
+\end{equation}
+Then the segment $AE$ is the development of a closed saddle connection at $b_0$ of length $|D|$ that crosses $f_0,\dots,f_N$ in this order.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be the line through $A$ and $E$. By \eqref{eq:sep}, $L$ crosses each segment $\varphi_i(e_i)$ transversally at a single point $C_i$ of its relative interior. Put $C_0=A$ and $C_{N+1}=E$.
+
+For $0\le i\le N$, the line $L$ crosses an edge of the convex polygon $\Pi_i$ transversally at an interior point of that edge, so it meets the interior of $\Pi_i$; hence $L\cap\Pi_i$ is a segment whose endpoints are the two points of $L\cap\partial\Pi_i$, and its relative interior lies in the interior of $\Pi_i$. These two points are $C_i$ and $C_{i+1}$. They are distinct: for $1\le i\le N-1$ they are interior points of the distinct edges $\varphi_i(e_i)$ and $\varphi_i(e_{i+1})$, and for $i=0$ and $i=N$ one of them is a vertex and the other is not. Since $\Pi_{i-1}$ and $\Pi_i$ lie on opposite sides of the line through $\varphi_i(e_i)$, the segments $[C_{i-1},C_i]$ and $[C_i,C_{i+1}]$ lie on opposite sides of $C_i$ on $L$. So the points $C_0,\dots,C_{N+1}$ move monotonically along $L$ from $A$ to $E$, and $AE$ is the union of the segments $[C_i,C_{i+1}]$.
+
+Mapping $[C_i,C_{i+1}]$ to $f_i$ by $\varphi_i^{-1}$ gives a curve $g$ on the surface from $b_0$ to $b_0$ of length $|D|$; these segments agree at the points $C_i$ because $\varphi_{i-1}=\varphi_i$ on $e_i$. Inside each face $g$ is straight, and near the crossing point $\varphi_i^{-1}(C_i)$ the map $\varphi_{i-1}^{-1}\cup\varphi_i^{-1}$ is an isometry from a neighbourhood of $C_i$ in $\Pi_{i-1}\cup\Pi_i$ onto a neighbourhood of that point in $f_{i-1}\cup f_i$, and in this chart $g$ is a straight segment. Hence $g$ is a geodesic. Its interior lies in open faces and in the relative interiors of the edges $e_i$, so it contains no vertex.
+\end{proof}
+
+The proof uses only that the faces are convex polygons glued isometrically along edges. It applies verbatim for every $n\ge3$ and every $h>0$, and it does not require the faces $f_0,\dots,f_N$ to be distinct; in particular $f_0=f_N$ is allowed. Condition \eqref{eq:sep} is invariant under isometries of the plane, including reflections, so it does not depend on the choice of $\varphi_0$. We say that a face sequence \emph{works} on $P(n,h)$ if \eqref{eq:sep} holds for all its crossings. Condition~\eqref{eq:sep} at the $i$-th crossing asks for opposite signs at the two endpoints of $e_i$; for an endpoint $v$ we call $\Delta(D,v-A)$ its \emph{sign value}.
+
+If $\varphi_0$ is chosen so that one edge of $\Pi_0$ has direction $0$, then every edge of the development has a direction in $\frac{\pi}{2n}\mathbb{Z}$, because the turns $2\theta$ and $\pi/2$ and the reversal $\pi$ are multiples of $\frac{\pi}{2n}$. The edges of the $n$-gons and the bottom and top edges of the rectangles have length $1$, the other edges length $h$. Hence every vertex position has the form $p+hq$ with $p,q\in\mathbb{Z}[\zeta]$, $\zeta=e^{\iu\pi/(2n)}$, and every sign value is a polynomial $a_0+a_1h+a_2h^2$ with real coefficients $a_k\in\tfrac12\mathbb{Z}[\zeta]$ (note $\Delta(z,w)=(\ov{z}w-z\ov{w})/(2\iu)$ and $\iu=\zeta^n$).
+
+\section{Small heights}\label{sec:small}
+
+\subsection{Odd \texorpdfstring{$n$}{n}: the family \texorpdfstring{$O$}{O}}
+
+\begin{proposition}\label{prop:O}
+Let $n=2m+1\ge3$. The face sequence $O=B,S_m,T,S_0$ works on $P(n,h)$ if and only if $0<h<1/(2\sin\frac{\pi}{2n})$. The connection has length $\bigl(h^2\sin^2\theta+(h(1+\cos\theta)+\cot\frac{\theta}{2})^2\bigr)^{1/2}$.
+\end{proposition}
+
+\begin{proof}
+The faces $B,S_m,T,S_0$ are distinct, consecutive ones share the edges $e_1=b_mb_{m+1}$, $e_2=t_mt_{m+1}$, $e_3=t_0t_1$, and $b_0$ lies on $B$ and on $S_0$. Write $s=\sin\theta$, $c=\cos\theta$ and $\eta=\frac12\cot\frac{\theta}{2}=\frac{1+c}{2s}$; note $2s\eta=1+c$.
+
+Put $A=b_0=0$. Along $B$ the vertices $b_0,b_1,b_2,\dots$ follow each other clockwise; give $b_jb_{j+1}$ the direction $\pi-\theta-2j\theta$. Then
+\[
+b_m=\sum_{j=0}^{m-1}e^{\iu(\pi-(2j+1)\theta)}=e^{\iu(\pi-m\theta)}\frac{\sin m\theta}{\sin\theta},
+\]
+and since $m\theta=(\pi-\theta)/2$, this is $\frac{1}{2\sin(\theta/2)}e^{\iu(\pi+\theta)/2}=(-\frac12,\eta)$. The edge $e_1$ has direction $\pi-\theta-2m\theta=0$, so $b_{m+1}=(\frac12,\eta)$, and $B$ lies below $e_1$. The rectangle $S_m$ lies above $e_1$, so $t_m=(-\frac12,\eta+h)$ and $t_{m+1}=(\frac12,\eta+h)$. The polygon $T$ lies above $e_2$, and its boundary runs counterclockwise from $t_m$ through $t_{m+1},\dots,t_{2m},t_0$ with edge directions $2k\theta$, $k=0,\dots,m$; hence
+\[
+t_0=t_m+e^{\iu m\theta}\frac{\sin(m+1)\theta}{\sin\theta}=t_m+(\tfrac12,\eta)=(0,2\eta+h),
+\]
+and the next edge has direction $2(m+1)\theta=\pi+\theta$, so $t_1=(-c,\,2\eta+h-s)$. In $S_0$ the edge $t_1\to t_0$ has direction $\theta$ and the next edge $t_0\to b_0$ has direction $\theta+\pi/2$, so $E=t_0+h\,e^{\iu(\theta+\pi/2)}$ and
+\[
+D=(-hs,\;Y),\qquad Y=h(1+c)+2\eta .
+\]
+Hence $\Delta(D,w)=-hs\,w_y-Y\,w_x$, and with $2s\eta=1+c$ and $s^2+c^2=1$:
+\[
+\begin{aligned}
+&\Delta(D,b_m)=\eta, && \Delta(D,b_{m+1})=-hs\eta-Y/2,\\
+&\Delta(D,t_m)=\eta-h^2s, && \Delta(D,t_{m+1})=-hs(\eta+h)-Y/2,\\
+&\Delta(D,t_1)=2\eta c-h^2s, && \Delta(D,t_0)=-hs(2\eta+h).
+\end{aligned}
+\]
+The values at $b_{m+1}$, $t_{m+1}$, $t_0$ are negative and the value at $b_m$ is positive for all $h>0$. So \eqref{eq:sep} holds at $e_1$ always, at $e_2$ if and only if $h^2<\eta/s$, and at $e_3$ if and only if $h^2<2\eta c/s$. Here $\eta/s=\frac{1+c}{2s^2}=\frac{1}{2(1-c)}=\frac{1}{4\sin^2(\theta/2)}$ and $2\eta c/s=\frac{c}{1-c}$, and $\frac{c}{1-c}\ge\frac{1}{2(1-c)}$ because $c\ge\frac12$ for $n\ge3$. Hence all conditions hold if and only if $h<1/(2\sin\frac{\theta}{2})$. The length is $|D|$.
+\end{proof}
+
+For $n\ge5$ the bound exceeds $n/\pi$, since $\sin x<x$; for $n=3$ it is $1$. At $h=1$ the length is $(\sin^2\theta+(1+\cos\theta+\cot\frac{\theta}{2})^2)^{1/2}=\frac{2n}{\pi}+2+O(\frac1n)$.
+
+\subsection{Even \texorpdfstring{$n$}{n}: the family \texorpdfstring{$F$}{F}}
+
+Let $n=2m\ge4$ and let $F_m$ be the face sequence
+\[
+F_m=B,\ S_{m-1},\ T,\ S_{n-1},\ B,\ S_m,\ S_{m-1},\ T,\ S_0,\ B,\ S_m,\ T,\ S_0 .
+\]
+Consecutive faces share the edges
+\[
+\begin{gathered}
+e_1=b_{m-1}b_m,\ e_2=t_{m-1}t_m,\ e_3=t_{n-1}t_0,\ e_4=b_{n-1}b_0,\ e_5=b_mb_{m+1},\ e_6=b_mt_m,\\
+e_7=t_{m-1}t_m,\ e_8=t_0t_1,\ e_9=b_0b_1,\ e_{10}=b_mb_{m+1},\ e_{11}=t_mt_{m+1},\ e_{12}=t_0t_1,
+\end{gathered}
+\]
+and no face is revisited at distance two, because $S_{m-1}\ne S_{n-1}$, $S_{n-1}\ne S_m$, $S_{m-1}\ne S_0$ and $S_0\ne S_m$ for $m\ge2$. So $F_m$ is a face sequence, and $b_0$ lies on its first and last face.
+
+Write $s=\sin\theta$, $c=\cos\theta$, $\kappa=\cot\theta$, $\sigma=\sin2\theta$, $\gamma=\cos2\theta$; note $s\kappa=c$, $\sigma=2sc$, $\gamma=1-2s^2$. Since $n$ is even, $B$ and $T$ are centrally symmetric, $b_{k+m}$ is opposite to $b_k$ and $t_{k+m}$ to $t_k$, and the distance between opposite edges is $\kappa$. Put $A=b_0=(0,0)$ and $b_{n-1}=(1,0)$. Then $B$ lies above its edge $b_0b_{n-1}$, and its opposite edge is $b_{m-1}b_m$ with $b_{m-1}=(0,\kappa)$, $b_m=(1,\kappa)$.
+
+\begin{lemma}\label{lem:Fdev}
+In the development of $F_m$ with $A=(0,0)$ and $b_{n-1}=(1,0)$, the endpoints of the glued edges and $E$ are at the positions listed in Table~\ref{tab:Fdev}. In particular $D=E=\bigl(2+h\sigma,\;6\kappa+5h+h\gamma\bigr)$.
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+$\begin{array}{@{}ll@{}}
+\toprule
+\text{face} & \text{vertices}\\ \midrule
+S_{m-1} & b_{m-1}=(0,\kappa),\ b_m=(1,\kappa),\ t_{m-1}=(0,\kappa+h),\ t_m=(1,\kappa+h)\\
+T & t_0=(0,2\kappa+h),\ t_{n-1}=(1,2\kappa+h)\\
+S_{n-1} & b_0=(0,2\kappa+2h),\ b_{n-1}=(1,2\kappa+2h)\\
+B & b_m=(1,3\kappa+2h),\ b_{m+1}=(1+\gamma,\,3\kappa+2h-\sigma)\\
+S_m & t_m=(1+h\sigma,\,3\kappa+2h+h\gamma)\\
+S_{m-1} & t_{m-1}=(1+h\sigma-\gamma,\,3\kappa+2h+h\gamma+\sigma)\\
+T & t_1=(1+h\sigma,\,Y),\ t_0=(2+h\sigma,\,Y)\\
+S_0 & b_1=(1+h\sigma,\,Y+h),\ b_0=(2+h\sigma,\,Y+h)\\
+B & b_m=(1+h\sigma,\,Y+h+\kappa),\ b_{m+1}=(2+h\sigma,\,Y+h+\kappa)\\
+S_m & t_m=(1+h\sigma,\,Y+2h+\kappa),\ t_{m+1}=(2+h\sigma,\,Y+2h+\kappa)\\
+T & t_1=(1+h\sigma,\,Y+2h+2\kappa),\ t_0=(2+h\sigma,\,Y+2h+2\kappa)\\
+S_0 & E=b_0=(2+h\sigma,\,Y+3h+2\kappa)\\
+\bottomrule
+\end{array}$
+\caption{Positions in the development of $F_m$ (Lemma~\ref{lem:Fdev}); the faces are listed in the order of $F_m$, starting with the second one, and $Y=4\kappa+2h+h\gamma$, $\kappa=\cot\theta$, $\sigma=\sin2\theta$, $\gamma=\cos2\theta$.}
+\label{tab:Fdev}
+\end{table}
+
+\begin{proof}
+We use the rule of Section~\ref{sec:setting}: along the boundary of a polygon the direction turns left by $2\theta$ at each corner of an $n$-gon and by $\pi/2$ at each corner of a rectangle, and a glued edge is traversed in opposite directions in its two faces. When a rectangle is entered through its bottom or top edge, or an $n$-gon is entered through an edge and left through the opposite edge, and the entry edge is horizontal, the next face lies directly above the current one, at distance $h$ for a rectangle and $\kappa$ for an $n$-gon. This gives the positions in the first five faces; for instance, in the first $T$, entered through $t_{m-1}t_m$, the opposite edge is $t_{n-1}t_0$, with $t_{n-1}$ opposite to $t_{m-1}$ and $t_0$ opposite to $t_m$. The second $B$ is the translate of the first by $(0,2\kappa+2h)$.
+
+In the second $B$ the counterclockwise boundary runs $b_0,b_{n-1},b_{n-2},\dots$, and its $j$-th edge $b_{-j}\to b_{-j-1}$ ($j\ge0$) has direction $2j\theta$. The edge $b_{m+1}\to b_m$ is the one with $j=m-1$, of direction $\pi-2\theta$, so $b_{m+1}=b_m-e^{\iu(\pi-2\theta)}=b_m+(\gamma,-\sigma)$. In $S_m$, glued to $B$ along this edge, the edge $b_m\to b_{m+1}$ has direction $-2\theta$, and the next edge turns left, so $t_{m+1}=b_{m+1}+h(\sigma,\gamma)$ and $t_m=b_m+h(\sigma,\gamma)$. The rectangle $S_{m-1}$ is glued to $S_m$ along $b_mt_m$, so $t_{m-1}=t_m-(b_{m+1}-b_m)=t_m+(-\gamma,\sigma)$. In the second $T$, entered through $t_{m-1}t_m$, the counterclockwise boundary runs $t_{m-1},t_m,\dots,t_{n-1},t_0,t_1$ starting in direction $-2\theta$, so the edge $t_k\to t_{k+1}$ has direction $2(k-m)\theta$ for $m-1\le k\le n$; in particular $t_0\to t_1$ has direction $2m\theta=\pi$, and
+\[
+t_0-t_m=\sum_{j=0}^{m-1}e^{2\iu j\theta}=e^{\iu(m-1)\theta}\frac{\sin m\theta}{\sin\theta}=\frac{e^{\iu(\pi/2-\theta)}}{\sin\theta}=(1,\kappa),
+\]
+so $t_0=(2+h\sigma,Y)$ and $t_1=t_0-(1,0)$. The edge $t_1t_0$ is horizontal, and from here on the faces are again stacked vertically: $S_0$ above $t_1t_0$; the third $B$, entered through $b_1b_0$ and left through the opposite edge $b_{m+1}b_m$, with $b_m$ opposite to $b_0$; $S_m$; the third $T$, entered through $t_mt_{m+1}$ and left through $t_1t_0$, with $t_0$ opposite to $t_m$; and $S_0$, which contains $E=b_0$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+edge & first endpoint: $s\,\Delta(D,v-A)$ & second endpoint: $s\,\Delta(D,v-A)$\\
+\midrule
+$e_1$ & $b_m$: $-4c-4sh$ & $b_{m-1}$: $2c+2sc^2h$\\
+$e_2$ & $t_m$: $-4c-2sh+2s^2ch^2$ & $t_{m-1}$: $2c+2(1+c^2)sh+2s^2ch^2$\\
+$e_3$ & $t_{n-1}$: $-2c-2s^3h+2s^2ch^2$ & $t_0$: $4c+2(\gamma+2)sh+2s^2ch^2$\\
+$e_4$ & $b_{n-1}$: $-2c+2sc^2h+4s^2ch^2$ & $b_0$: $4c+4(1+c^2)sh+4s^2ch^2$\\
+$e_5$ & $b_{m+1}$: $-2c(1+2\gamma)+2s(3s^2-1)h+4s^2ch^2$ & $b_m$: $4sc^2h+4s^2ch^2$\\
+$e_6$ & $t_m$: $2s(2s^2-3)h-6s^2ch^2$ & $b_m$: $4sc^2h+4s^2ch^2$\\
+$e_7$ & $t_m$: $2s(2s^2-3)h-6s^2ch^2$ & $t_{m-1}$: $2c(1+2\gamma)-6s^3h-6s^2ch^2$\\
+$e_8$ & $t_0$: $-4c+2s(2s^2-5)h-6s^2ch^2$ & $t_1$: $2c-2s(1+c^2)h-6s^2ch^2$\\
+$e_9$ & $b_0$: $-4c-4s(1+c^2)h-4s^2ch^2$ & $b_1$: $2c-2sc^2h-4s^2ch^2$\\
+$e_{10}$ & $b_{m+1}$: $-2c+2s(s^2-3)h-4s^2ch^2$ & $b_m$: $4c-4s^2ch^2$\\
+$e_{11}$ & $t_{m+1}$: $-2c-2s(1+c^2)h-2s^2ch^2$ & $t_m$: $4c+2sh-2s^2ch^2$\\
+$e_{12}$ & $t_0$: $-2sh-2s^2ch^2$ & $t_1$: $6c+2(1+c^2)sh-2s^2ch^2$\\
+\bottomrule
+\end{tabular}
+\caption{The $24$ sign values of $F_m$, multiplied by $s=\sin\theta$ ($c=\cos\theta$, $\gamma=\cos2\theta$).}
+\label{tab:Fvalues}
+\end{table}
+
+\begin{lemma}\label{lem:Fvalues}
+The sign values of $F_m$, multiplied by $s$, are those of Table~\ref{tab:Fvalues}.
+\end{lemma}
+
+\begin{proof}
+Each entry follows from Lemma~\ref{lem:Fdev} by expanding $\Delta(D,v)=D_xv_y-D_yv_x$ and using $s\kappa=c$, $\sigma=2sc$, $\gamma=1-2s^2$, hence also $\sigma\kappa=2c^2=1+\gamma$. For example, for $v=b_m=(1+h\sigma,\,Y_{10})$ at $e_{10}$ we have $Y_{10}=D_y-2h-\kappa$, so
+\[
+\Delta(D,b_m)=D_xY_{10}-D_y(1+h\sigma)=Y_{10}-(2h+\kappa)(1+h\sigma)=4\kappa+h(1+\gamma-\sigma\kappa)-2h^2\sigma=4\kappa-2h^2\sigma,
+\]
+and $s$ times this is $4c-4s^2ch^2$.
+\end{proof}
+
+\begin{theorem}\label{thm:F}
+Let $n=2m\ge4$ and $x=h\sin\theta$. The face sequence $F_m$ works on $P(n,h)$ if and only if
+\[
+\begin{array}{ll}
+C_2:\ cx^2-x-2c<0, & C_3:\ cx^2-s^2x-c<0,\\
+C_4:\ 2x^2+cx-1<0, & C_5:\ 4cx^2+2(3s^2-1)x-2c(1+2\gamma)<0,\\
+C_7:\ 3cx^2+3s^2x-c(1+2\gamma)<0, & C_8:\ 3cx^2+(1+c^2)x-c<0,\\
+C_{10}:\ x<1, & C_{12}:\ cx^2-(1+c^2)x-3c<0.
+\end{array}
+\]
+Consequently $F_m$ works if and only if $0<h<h_F(n)$, where
+\[
+h_F(n)=\frac{x_8}{\sin(\pi/n)},\qquad x_8=\frac{\sqrt{(1+c^2)^2+12c^2}-(1+c^2)}{6c}
+\]
+is the positive root of the quadratic in $C_8$. The function $h_F$ satisfies $h_F(n)>0.3316\,n/\pi$ for $n\ge6$ and $h_F(n)=\frac{n}{3\pi}+O(\frac1n)$; for example $h_F(4)=0.457427\ldots$, $h_F(6)=0.663225\ldots$, $h_F(8)=0.869677\ldots$, $h_F(10)=1.078010\ldots$
+\end{theorem}
+
+\begin{proof}
+Let $h>0$. Since $2s^2-3$, $2s^2-5$ and $s^2-3$ are negative and $\gamma+2$ is positive, all coefficients of the following fourteen entries of Table~\ref{tab:Fvalues} (twelve distinct values: $e_5,e_6$ share $b_m$ and $e_6,e_7$ share $t_m$) have one sign, and so do the values: the first values of $e_1,e_6,e_7,e_8,e_9,e_{10},e_{11},e_{12}$ are negative, and the second values of $e_1,e_2,e_3,e_4,e_5,e_6$ are positive. So \eqref{eq:sep} holds at $e_1$ and $e_6$, and at each of the other ten edges it holds if and only if the remaining endpoint has the sign opposite to that of the fixed one. Dividing by the indicated constant and substituting $x=sh$, these ten requirements give the conditions of the theorem:
+\[
+\begin{array}{@{}ll@{}}
+C_2: & \text{first value of $e_2$ negative (divide by $2$), second value of $e_{11}$ positive (divide by $-2$)};\\
+C_3: & \text{first value of $e_3$ negative (divide by $2$)};\\
+C_4: & \text{first value of $e_4$ negative (divide by $2c$), second value of $e_9$ positive (divide by $-2c$)};\\
+C_5: & \text{first value of $e_5$ negative};\\
+C_7: & \text{second value of $e_7$ positive (divide by $-2$)};\\
+C_8: & \text{second value of $e_8$ positive (divide by $-2$)};\\
+C_{10}: & \text{second value of $e_{10}$ positive (divide by $4c$)};\\
+C_{12}: & \text{second value of $e_{12}$ positive (divide by $-2$)}.
+\end{array}
+\]
+This proves the first statement.
+
+Each $C_k$ with $k\ne10$ is a quadratic inequality in $x$ whose left-hand side has positive leading coefficient and negative value at $x=0$ (note $1+2\gamma>0$ for $n\ge4$), so it holds exactly for $0<x<x_k$, where $x_k$ is its positive root; put $x_{10}=1$. We show $x_8<x_k$ for $k\ne8$. Let $n\ge6$, so $c\ge\sqrt3/2$ and $s^2\le\frac14$. Writing $Q_k$ for the left-hand side of $C_k$, we have $Q_8(\frac13)=\frac13(1-c)^2>0$, so $x_8<\frac13$. At $x=\frac13$ every other $Q_k$ is negative (for $Q_5$ and $Q_7$ use $1+2\gamma=3-4s^2$):
+\[
+\begin{aligned}
+&Q_2=\tfrac{c}{9}-\tfrac13-2c,\qquad Q_3=\tfrac{c}{9}-\tfrac{s^2}{3}-c,\qquad Q_4=\tfrac{c}{3}-\tfrac79,\\
+&Q_5=8cs^2+2s^2-\tfrac{50}{9}c-\tfrac23\le 2+\tfrac12-\tfrac{25\sqrt3}{9}-\tfrac23<0, \\
+&Q_7=s^2(1+4c)-\tfrac{8c}{3}\le\tfrac54-\tfrac{4}{\sqrt3}<0,
+\end{aligned}
+\]
+and $C_{10}$, $C_{12}$ hold at $x=\frac13$ trivially. A convex quadratic that is negative at $0$ and at $\frac13$ is negative on $[0,\frac13]$, so $x_k>\frac13>x_8$. For $n=4$ we have $c=s=1/\sqrt2$ and $\gamma=0$, $C_7$ and $C_8$ coincide, and the positive roots are $x_2=2.288\ldots$, $x_3=1.414\ldots$, $x_4=x_5=0.552\ldots$, $x_7=x_8=0.32344\ldots$, $x_{10}=1$, $x_{12}=3.091\ldots$ Hence in all cases $F_m$ works if and only if $sh<x_8$.
+
+For the bounds, $\partial Q_8/\partial c=3x^2+2cx-1\le0$ for $0<x\le\frac13$ and $\partial Q_8/\partial x>0$ for $x>0$, so $x_8$ increases with $c$. At $c=\sqrt3/2$ one finds $x_8=(\sqrt{193}-7)/(12\sqrt3)$, which exceeds $0.3316$ because $(7+0.3316\cdot12\sqrt3)^2<193$. Hence $x_8>0.3316$ for $n\ge6$ and $h_F(n)>0.3316/\sin\frac{\pi}{n}>0.3316\,n/\pi$. As $n\to\infty$, $c=1-O(n^{-2})$, so $x_8=\frac13-O(n^{-2})$ and $h_F(n)=\frac{n}{3\pi}+O(\frac1n)$.
+\end{proof}
+
+\section{Large heights}\label{sec:large}
+
+In this section $\sigma=\sin2\theta$, $\gamma=\cos2\theta$, $\lambda=\gamma/\sigma=\cot2\theta$ and $w=e^{2\iu\theta}=(\gamma,\sigma)$. Both families below consist of a band of rectangles, the top face $T$, and a second band, as in Figure~\ref{fig:G}.
+
+\begin{definition}
+For integers $a,c\ge1$ with $a+c\equiv0\pmod n$ let
+\[
+G(a,c)=S_0,\ S_1,\ \dots,\ S_{a-1},\ T,\ S_a,\ S_{a+1},\ \dots,\ S_{a+c-1},
+\]
+and for integers $1\le a\le c$ with $a+c+1\equiv0\pmod n$ let
+\[
+K(a,c)=B,\ S_1,\ \dots,\ S_a,\ T,\ S_{a+1},\ \dots,\ S_{a+c}.
+\]
+\end{definition}
+
+Indices are taken modulo $n$, so $a$ and $c$ may exceed $n$, and then a band winds around the prism. These are face sequences: $S_j$ and $S_{j+1}$ share $b_{j+1}t_{j+1}$, $S_{a-1}$ and $T$ share $t_{a-1}t_a$, $T$ and $S_a$ share $t_at_{a+1}$, $B$ and $S_1$ share $b_1b_2$; the two neighbours of a rectangle in the list are two distinct rectangles ($n\ge3$), a rectangle and an $n$-gon, or, in $K(1,c)$, $B$ and $T$, and the two neighbours of $T$ are distinct rectangles. The vertex $b_0$ lies on the first face and, as $b_{a+c}$ respectively $b_{a+c+1}$, on the last one.
+
+\begin{theorem}\label{thm:G}
+Let $\Phi=ac\sigma-h^2\sigma-h\gamma(a+c)$. The face sequence $G(a,c)$ works on $P(n,h)$ if and only if
+\[
+0<\Phi<h(1-\gamma)+\sigma\min(a,c).
+\]
+Equivalently, $G(a,c)$ works exactly for $h_-<h<h_+$, where $h_+$ is the positive root of $\sigma h^2+\gamma(a+c)h-ac\sigma$ and $h_-\ge0$ is the largest root of $\sigma h^2+(\gamma(a+c)+1-\gamma)h-\sigma(ac-\min(a,c))$. Moreover $\Phi=\sigma(a-h\lambda)(c-h\lambda)-h^2/\sigma$.
+\end{theorem}
+
+\begin{proof}
+Put $A=b_0=(0,0)$. The first band is $[0,a]\times[0,h]$ with $b_j=(j,0)$ and $t_j=(j,h)$ for $0\le j\le a$. In $S_{a-1}$ the edge $t_a\to t_{a-1}$ has direction $\pi$, so in $T$ the edge $t_{a-1}\to t_a$ has direction $0$, $T$ lies above it, and the next edge of $T$ turns left by $2\theta$: $t_{a+1}=t_a+w$. In $S_a$ the edge $t_{a+1}\to t_a$ has direction $\pi+2\theta$ and the next edge $t_a\to b_a$ turns left by $\pi/2$, so $b_a=t_a-\iu hw$, and the second band runs along $w$: $t_{a+k}=t_a+kw$ and $b_{a+k}=t_a+kw-\iu hw$ for $0\le k\le c$. Hence $E=b_{a+c}=(a,h)+(c-\iu h)w$ and
+\[
+D=(a+c\gamma+h\sigma,\ h+c\sigma-h\gamma),\qquad D_y=c\sigma+h(1-\gamma),\qquad W:=\Delta(D,w)=a\sigma+h(1-\gamma).
+\]
+Direct expansion gives $\Delta(D,t_a)=hD_x-aD_y=-\Phi$. By linearity of $\Delta(D,\cdot)$ and $\Delta(D,E)=\Delta(D,D)=0$, the sign values are:
+(i) at $b_jt_j$, $1\le j\le a-1$: $\Delta(D,b_j)=-jD_y$ and $\Delta(D,t_j)=-\Phi+(a-j)D_y$;
+(ii) at $t_{a-1}t_a$: $-\Phi+D_y$ and $-\Phi$;
+(iii) at $t_at_{a+1}$: $-\Phi$ and $-\Phi+W$;
+(iv) at $b_{a+k}t_{a+k}$, $1\le k\le c-1$: $\Delta(D,t_{a+k})=-\Phi+kW$ and $\Delta(D,b_{a+k})=(k-c)W$.
+For $h>0$ we have $D_y>0$ and $W>0$, because $\sigma>0$ and $\gamma<1$. Condition \eqref{eq:sep} at (iii) says $0<\Phi<W$ and at (ii) it says $0<\Phi<D_y$. Conversely, if $0<\Phi<\min(D_y,W)$, then in (i) the values at $b_j$ are negative and those at $t_j$ are at least $-\Phi+D_y>0$, and in (iv) the values at $b_{a+k}$ are negative and those at $t_{a+k}$ are at least $-\Phi+W>0$. Since $\min(D_y,W)=h(1-\gamma)+\sigma\min(a,c)$, this proves the criterion. The condition $\Phi>0$ is the negativity of the first quadratic, which has negative value at $0$; the condition $\Phi<h(1-\gamma)+\sigma\min(a,c)$ is the positivity of the second, which has nonpositive value at $0$, and both have positive leading coefficient. The identity for $\Phi$ follows from $\gamma^2/\sigma+\sigma=1/\sigma$.
+\end{proof}
+
+\begin{proposition}\label{prop:K}
+With $\Phi$ as in Theorem~\ref{thm:G}, the face sequence $K(a,c)$ works on $P(n,h)$ if and only if
+\[
+h<\Phi<h(2-\gamma)+a\sigma .
+\]
+Equivalently, $K(a,c)$ works exactly for $k_-<h<k_+$, where $k_+$ is the positive root of $\sigma h^2+(\gamma(a+c)+1)h-ac\sigma$ and $k_-\ge0$ is the largest root of $\sigma h^2+(\gamma(a+c)+2-\gamma)h+a\sigma-ac\sigma$.
+\end{proposition}
+
+\begin{proof}
+Put $b_1=(0,0)$ and let the first band be $[0,a]\times[0,h]$, with $b_j=(j-1,0)$ and $t_j=(j-1,h)$ for $1\le j\le a+1$. In $B$ the edge $b_2\to b_1$ has direction $\pi$ and the next edge $b_1\to b_0$ has direction $\pi+2\theta$, so $A=-w$. The polygon $T$ and the second band are placed as in the proof of Theorem~\ref{thm:G}, with all labels shifted by one: $t_{a+2}=t_{a+1}+w$, $t_{a+1+k}=(a,h)+kw$, $b_{a+1+k}=(a,h)+kw-\iu hw$, and $E=b_{a+c+1}=(a,h)+(c-\iu h)w$. Hence $D=(a,h)+(c+1-\iu h)w$, $D_y=(c+1)\sigma+h(1-\gamma)$, $W:=\Delta(D,w)=a\sigma+h(1-\gamma)$, and expansion gives $\Psi:=\Delta(D,t_{a+1}-A)=h-\Phi$. The sign values are: at $b_1b_2$: $W$ and $W-D_y=(a-c-1)\sigma$; at $b_jt_j$, $2\le j\le a$: $W-(j-1)D_y$ and $\Psi+(a+1-j)D_y$; at $t_at_{a+1}$: $\Psi+D_y$ and $\Psi$; at $t_{a+1}t_{a+2}$: $\Psi$ and $\Psi+W$; at $b_{a+1+k}t_{a+1+k}$, $1\le k\le c-1$: $(k-c)W$ and $\Psi+kW$. Since $W>0$ and $a\le c$, the edge $b_1b_2$ satisfies \eqref{eq:sep}, and the values $W-(j-1)D_y\le W-D_y$ are negative. The edges $t_at_{a+1}$ and $t_{a+1}t_{a+2}$ require $-\min(D_y,W)<\Psi<0$, and then all remaining values $\Psi+(a+1-j)D_y$ and $\Psi+kW$ are positive. Since $a\le c$, $\min(D_y,W)=W$, and $-W<h-\Phi<0$ is the stated condition. The interval form follows as in Theorem~\ref{thm:G}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25,face/.style={draw=black!60,thin,fill=black!4},lab/.style={font=\scriptsize,inner sep=1.5pt},glued/.style={very thick,black!75}]
+\draw[face] (0,0) rectangle (1,1.35); \draw[face] (1,0) rectangle (2,1.35);
+\draw[face] (1.000,1.350) -- (2.000,1.350) -- (2.500,2.216) -- (2.000,3.082) -- (1.000,3.082) -- (0.500,2.216) -- cycle;
+\draw[face] (2.000,1.350) -- (2.500,2.216) -- (3.669,1.541) -- (3.169,0.675) -- cycle;
+\draw[face] (2.500,2.216) -- (3.000,3.082) -- (4.169,2.407) -- (3.669,1.541) -- cycle;
+\draw[face] (3.000,3.082) -- (3.500,3.948) -- (4.669,3.273) -- (4.169,2.407) -- cycle;
+\draw[face] (3.500,3.948) -- (4.000,4.814) -- (5.169,4.139) -- (4.669,3.273) -- cycle;
+\draw[glued] (1,0) -- (1,1.35);
+\draw[glued] (1,1.35) -- (2,1.35);
+\draw[glued] (2.000,1.350) -- (2.500,2.216);
+\draw[glued] (2.500,2.216) -- (3.669,1.541);
+\draw[glued] (3.000,3.082) -- (4.169,2.407);
+\draw[glued] (3.500,3.948) -- (4.669,3.273);
+\draw[thick] (0,0) -- (5.169,4.139);
+\fill (0,0) circle (1.2pt) node[below left] {$A=b_0$};
+\fill (5.169,4.139) circle (1.2pt) node[right] {$E$};
+\node at (0.3,0.95) {\scriptsize $S_0$}; \node at (1.6,0.35) {\scriptsize $S_1$};
+\node at (1.5,2.4) {$T$};
+\node at (2.95,1.05) {\scriptsize $S_2$}; \node at (3.45,1.95) {\scriptsize $S_3$};
+\node at (3.95,2.85) {\scriptsize $S_4$}; \node at (4.45,3.75) {\scriptsize $S_5$};
+\node[lab,below] at (1,0) {$b_1$};
+\node[lab,above left] at (1,1.35) {$t_1$};
+\node[lab,below right] at (2,1.35) {$t_2$};
+\node[lab,left] at (2.5,2.216) {$t_3$};
+\node[lab,left] at (3.0,3.082) {$t_4$};
+\node[lab,left] at (3.5,3.948) {$t_5$};
+\node[lab,below right] at (3.169,0.675) {$b_2$};
+\node[lab,right] at (3.669,1.541) {$b_3$};
+\node[lab,right] at (4.169,2.407) {$b_4$};
+\node[lab,right] at (4.669,3.273) {$b_5$};
+\end{tikzpicture}
+\caption{The development of $G(2,4)=S_0,S_1,T,S_2,S_3,S_4,S_5$ on $P(6,1.35)$, with the glued edges drawn thick. By Theorem~\ref{thm:G} this sequence works exactly for $2/\sqrt3<h<(\sqrt{33}-3)/\sqrt3$.}
+\label{fig:G}
+\end{figure}
+
+\begin{corollary}\label{cor:large}
+Let $n\ge4$ and $h>H_n:=(n-1)\sin\frac{2\pi}{n}$. Then $P(n,h)$ has a closed saddle connection. More precisely, let $a=\lfloor h\lambda\rfloor+1$, $a'=a-h\lambda\in(0,1]$ and $H'=h/\sigma$; then $G(a,c)$ works on $P(n,h)$ for every integer $c\equiv-a\pmod n$ with
+\[
+h\lambda+\frac{H'^2}{a'}<c<h\lambda+\frac{H'^2+H'}{a'}+1,
+\]
+and such integers $c$ exist. Moreover $H_n<2\pi$ for all $n$.
+\end{corollary}
+
+\begin{proof}
+For $n\ge4$ we have $\lambda\ge0$, so $a\ge1$. For an integer $c$ put $c'=c-h\lambda$. Dividing the condition of Theorem~\ref{thm:G} by $\sigma$ and using the last statement of that theorem, $G(a,c)$ works if and only if $H'^2<a'c'<H'^2+H'(1-\gamma)+\min(a,c)$. If $c\ge a$, then $\min(a,c)=a=H'\gamma+a'$, and the condition reads $c'\in J=\bigl(H'^2/a',\ (H'^2+H')/a'+1\bigr)$. The open interval $J$ has length $1+H'/a'\ge1+H'>n$, because $H'>n-1$ is equivalent to $h>H_n$. So $J$ contains $n$ consecutive values $c'$, that is, $n$ consecutive integers $c$, one of which satisfies $c\equiv-a\pmod n$. For every such $c$ we have $c-a=c'-a'>H'^2-1>(n-1)^2-1>0$, which justifies the assumption $c\ge a$, and $c\ge1$. Finally $H_n<(n-1)\frac{2\pi}{n}<2\pi$ because $\sin x<x$.
+\end{proof}
+
+For $n=4$ the family $G(1,c)$ alone gives Corollary~\ref{cor:large}. For $n\ge5$ the first band must be long: $a$ is close to $h\cot\frac{2\pi}{n}$, so that the second band is nearly parallel to the segment $AE$.
+
+\section{The remaining heights}\label{sec:middle}
+
+For odd $n\ge5$ put $h_*(n)=1/(2\sin\frac{\pi}{2n})$, and for even $n\ge6$ put $h_*(n)=h_F(n)$. By Proposition~\ref{prop:O} and Theorem~\ref{thm:F}, $P(n,h)$ has a closed saddle connection for $0<h<h_*(n)$, and by Corollary~\ref{cor:large} for $h>H_n$.
+
+\begin{lemma}\label{lem:glue}
+If $n\ge19$ is odd or $n\ge60$ is even, then $h_*(n)>H_n$. Hence $P(n,h)$ has a closed saddle connection for every $h>0$.
+\end{lemma}
+
+\begin{proof}
+For odd $n\ge21$, $h_*(n)>n/\pi\ge21/\pi>6.68>2\pi>H_n$. For $n=19$, $h_*(19)=6.0547\ldots>H_{19}=5.8445\ldots$ For even $n\ge60$, Theorem~\ref{thm:F} gives $h_*(n)>0.3316\cdot60/\pi>6.33>2\pi>H_n$.
+\end{proof}
+
+The bounds are sharp for this argument: $h_*(17)=5.4189\ldots<H_{17}=5.7798\ldots$ and $h_*(58)=6.1569\ldots<H_{58}=6.1627\ldots$ For the remaining $n$ the gap $[h_*(n),H_n]$ is bounded, and we cover it by finitely many face sequences.
+
+\begin{definition}
+Let $n\ge5$. A \emph{chain} for $n$ consists of numbers $h_0<h_1<\dots<h_k$ with $h_0<h_*(n)$ and $h_k>H_n$, and face sequences $\Sigma_1,\dots,\Sigma_k$ such that $\Sigma_i$ works on $P(n,h)$ for every $h\in[h_{i-1},h_i]$. We call $\Sigma_i$ together with $[h_{i-1},h_i]$ a \emph{piece} of the chain.
+\end{definition}
+
+\begin{proposition}[computer-assisted]\label{prop:chains}
+For every odd $n$ with $5\le n\le17$ and every even $n$ with $6\le n\le58$ there is a chain for $n$, with the number $k$ of face sequences given in Table~\ref{tab:chains}. Every $\Sigma_i$ is a member $G(a,c)$ or $K(a,c)$, except for $10$ face sequences in the chains for $n=6,8,\dots,18$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+$n$ & 5 & 7 & 9 & 11 & 13 & 15 & 17 &&&&&&&\\
+$k$ & 8 & 10 & 13 & 19 & 17 & 13 & 8 &&&&&&&\\
+\midrule
+$n$ & 6 & 8 & 10 & 12 & 14 & 16 & 18 & 20 & 22 & 24 & 26 & 28 & 30 & 32\\
+$k$ & 11 & 21 & 26 & 27 & 30 & 45 & 46 & 65 & 66 & 72 & 76 & 82 & 67 & 90\\
+other & 2 & 1 & 2 & 1 & 2 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+\midrule
+$n$ & 34 & 36 & 38 & 40 & 42 & 44 & 46 & 48 & 50 & 52 & 54 & 56 & 58 &\\
+$k$ & 88 & 91 & 99 & 102 & 103 & 100 & 99 & 98 & 85 & 76 & 61 & 37 & 1 &\\
+\bottomrule
+\end{tabular}
+\caption{Number $k$ of face sequences in the chains of Proposition~\ref{prop:chains}, and for even $n\le32$ the number of them that are not of the form $G(a,c)$ or $K(a,c)$. For $n=58$ the single sequence $G(61,809)$ works on $[6.156897,6.163515]$, which contains $[h_*(58),H_{58}]$.}
+\label{tab:chains}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}rll@{}}
+\toprule
+$n$ & face sequence & interval of heights\\
+\midrule
+6 & $B,S_2,T,S_4,S_5$ & $[1.040833,\,1.688419]$\\
+6 & $B,S_1,S_2,S_3,T,S_5$ & $[1.821745,\,2.810570]$\\
+8 & $B,S_1,S_2,T,S_4,S_5,B$ & $[0.829036,\,1.362838]$\\
+10 & $B,S_4,T,S_9,B,S_5,S_4,T,S_1,S_0$ & $[1.203020,\,1.869602]$\\
+10 & $B,S_2,S_3,S_4,T,S_6,S_7,S_8,S_9$ & $[1.869603,\,2.161671]$\\
+12 & $B,S_5,T,S_{11},B,S_6,S_5,T,S_1,S_0$ & $[1.430203,\,2.542886]$\\
+14 & $B,S_{10},S_9,T,S_5,S_4,B$ & $[1.337005,\,1.753570]$\\
+14 & $B,S_6,T,S_{13},B,S_7,S_6,T,S_1,S_0$ & $[1.753571,\,3.031732]$\\
+16 & $B,S_{11},S_{10},S_9,T,S_5,S_4,S_3,B$ & $[1.695560,\,2.399439]$\\
+18 & $B,S_{10},S_9,T,S_2,S_1,B,S_{13},S_{12},S_{11},T,S_6,S_5,S_4,B$ & $[1.943587,\,2.712763]$\\
+\bottomrule
+\end{tabular}
+\caption{The $10$ face sequences in the chains of Proposition~\ref{prop:chains} that are not of the form $G(a,c)$ or $K(a,c)$, each with the interval $[h_{i-1},h_i]$ on which it is certified, rounded inward to six decimals.}
+\label{tab:other}
+\end{table}
+
+The chains are listed in the supplementary data; the $10$ face sequences that are not of the form $G(a,c)$ or $K(a,c)$ are shown in Table~\ref{tab:other}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:chains} (computer-assisted)]
+The chains are certified as follows. For each $\Sigma_i$ a program (Section~\ref{sec:computation}) develops the face sequence exactly, with vertex positions $p+hq$, $p,q\in\mathbb{Z}[\zeta]$ (Section~\ref{sec:setting}), and checks that it is a face sequence with $b_0$ on its first and last face. For every endpoint of every glued edge the sign value is a polynomial $a_0+a_1h+a_2h^2$ with real coefficients in $\tfrac12\mathbb{Z}[\zeta]$. A coefficient that vanishes is recognized exactly, by reduction modulo the cyclotomic polynomial of $\zeta$; the other coefficients are enclosed rigorously. The program then proves, by evaluating the enclosures at $h_{i-1}$ and $h_i$ and locating the vertex of the parabola, or by bisection in interval arithmetic, that each sign value has constant sign on $[h_{i-1},h_i]$ and that the two endpoints of every glued edge have opposite signs there. The numbers $h_i$ are double-precision floating-point numbers, hence exact rationals, and the inequalities $h_0<h_*(n)$ and $h_k>H_n$ are checked in interval arithmetic. Of the $1852$ face sequences, the $1842$ of the form $G(a,c)$ or $K(a,c)$ are certified a second time, without the development: the two strict inequalities of Theorem~\ref{thm:G} or Proposition~\ref{prop:K} are quadratic in $h$, their coefficients are enclosed in interval arithmetic, and each is proved on $[h_{i-1},h_i]$ from its values at the two ends and the vertex of the parabola, or by bisection.
+\end{proof}
+
+The face sequences of the chains were found by a computer search over members of $G$ and $K$ and over face sequences produced by a search for short connections; the search is not part of the proof.
+
+Figure~\ref{fig:cover} shows how the three parts cover the heights for $n=6$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=2.0,yscale=0.55]
+\draw[->] (0,0) -- (6.2,0) node[right] {$h$};
+\foreach \x in {0,1,2,3,4,5,6} {\draw (\x,0.12) -- (\x,-0.12) node[below] {\scriptsize $\x$};}
+\draw[line width=3pt,black!45] (0.02,1) -- (0.6632,1); \node[right] at (0.70,1) {\scriptsize $F_3$, $0<h<h_F(6)=0.6632\ldots$};
+\draw[line width=3pt,black!70] (0.6418,2) -- (4.4745,2); \node[right] at (4.52,2) {\scriptsize chain, $11$ sequences};
+\draw[line width=3pt,black!45] (4.3301,3) -- (6.1,3); \node[left] at (4.28,3) {\scriptsize Corollary~\ref{cor:large}, $h>H_6=4.3301\ldots$};
+\end{tikzpicture}
+\caption{The heights covered for $n=6$ by Theorem~\ref{thm:F}, by the chain of Proposition~\ref{prop:chains} (on $[0.6418,4.4744]$) and by Corollary~\ref{cor:large}.}
+\label{fig:cover}
+\end{figure}
+
+\section{The triangular prism}\label{sec:triangular}
+
+For $n=3$ we use two families. For $k\ge1$ let $W_k=(S_0,S_1,S_2)^k,\ T,\ S_0$, and for $k\ge0$ let $V_k=(S_0,S_1,S_2)^k,\ S_0,\ S_1,\ T,\ S_2$,
+where $(S_0,S_1,S_2)^k$ is the list $S_0,S_1,S_2$ repeated $k$ times. Consecutive rectangles $S_j,S_{j+1}$ share $b_{j+1}t_{j+1}$, the last rectangle of the band and $T$ share its top edge, and $T$ and the final rectangle share an edge of $T$ different from the entry edge, so these are face sequences, and $b_0$ lies on their first and last faces.
+
+\begin{proposition}\label{prop:tri}
+Let $n=3$. The face sequence $W_k$ works on $P(3,h)$ if and only if $\sqrt3(k-1)<h<\sqrt3k$, and $V_k$ works if and only if $\alpha_k<h<\beta_k$, where
+\[
+\alpha_k=\tfrac12\bigl(\sqrt3k+\sqrt{3k^2+12k+4}\bigr),\qquad \beta_k=\tfrac12\bigl(\sqrt3(k+1)+\sqrt{3(k+1)^2+12k+8}\bigr).
+\]
+Moreover $\alpha_{k-1}<\sqrt3k<\beta_{k-1}$ for $k\ge1$. Hence $P(3,h)$ has a closed saddle connection for every $h>0$.
+\end{proposition}
+
+\begin{proof}
+\emph{$W_k$.} Put $A=b_0=(0,0)$; the band of $3k$ rectangles is $[0,3k]\times[0,h]$ with $b_j=(j,0)$, $t_j=(j,h)$ (labels modulo $3$). The last rectangle is $S_2$ with top edge $t_2t_0$ from $(3k-1,h)$ to $(3k,h)$; $T$ lies above it and its counterclockwise boundary $t_2,t_0,t_1$ gives $t_1=(3k,h)+e^{2\pi\iu/3}=(3k-\frac12,h+\frac{\sqrt3}{2})$. In $S_0$ the edge $t_1\to t_0$ has direction $-\pi/3$ and the next edge $t_0\to b_0$ has direction $\pi/6$, so $E=(3k+\frac{\sqrt3}{2}h,\frac32h)=D=(X,Y)$. The glued edges are $b_jt_j$ ($1\le j\le3k-1$), $t_2t_0$ and $t_0t_1$. We have $\Delta(D,(j,0))=-Yj<0$ and $\Delta(D,(j,h))=Xh-Yj$, which is positive for all $j\le3k-1$ if and only if it is positive for $j=3k-1$, that is, if and only if $h>\sqrt3(k-1)$; the endpoint $t_2=(3k-1,h)$ of $t_2t_0$ gives the same value. Next $\Delta(D,t_0)=h(\frac{\sqrt3}{2}h-\frac{3k}{2})$, negative if and only if $h<\sqrt3k$, and $\Delta(D,t_1)=\frac{\sqrt3}{2}\bigl(h(h-\sqrt3(k-1))+3k\bigr)$, which is positive when $h>\sqrt3(k-1)$. Since the bottom values are always negative, $W_k$ works exactly for $\sqrt3(k-1)<h<\sqrt3k$.
+
+\emph{$V_k$.} Here the band is $[0,3k+2]\times[0,h]$; its last rectangle is $S_1$ with top edge $t_1t_2$ from $(3k+1,h)$ to $(3k+2,h)$, and $T$ above it gives $t_0=(3k+\frac32,h+\frac{\sqrt3}{2})$. In $S_2$ the edge $t_0\to t_2$ has direction $-\pi/3$, then $t_2\to b_2$ has direction $\pi/6$ and $b_2\to b_0$ has direction $2\pi/3$, so $D=E=t_2+he^{\iu\pi/6}+e^{2\pi\iu/3}=(3k+\frac32+\frac{\sqrt3}{2}h,\ \frac32h+\frac{\sqrt3}{2})$. The glued edges are $b_jt_j$ ($1\le j\le3k+1$), $t_1t_2$ and $t_2t_0$. The bottom values $-D_yj$ are negative; the top values $D_xh-D_yj$ for $j\le3k+1$, including the endpoint $t_1$ of $t_1t_2$, are positive if and only if $\frac{\sqrt3}{2}(h^2-\sqrt3kh-(3k+1))>0$, that is, $h>\alpha_k$; the value at $t_2=(3k+2,h)$ is $\frac{\sqrt3}{2}(h^2-\sqrt3(k+1)h-(3k+2))$, negative if and only if $h<\beta_k$; and $\Delta(D,t_0)=\frac h2(\sqrt3h-3k)$ is positive if $h>\alpha_k$, because $\alpha_k>\sqrt3k$. So $V_k$ works exactly for $\alpha_k<h<\beta_k$.
+
+Finally $\alpha_{k-1}<\sqrt3k$ is equivalent to $\sqrt{3k^2+6k-5}<\sqrt3(k+1)$, and $\beta_{k-1}>\sqrt3k$ to $3k^2+12k-4>3k^2$. So the intervals $(\sqrt3(k-1),\sqrt3k)$ of $W_k$, $k\ge1$, together with the points $\sqrt3k\in(\alpha_{k-1},\beta_{k-1})$ cover $(0,\infty)$.
+\end{proof}
+
+At $h=1$ the sequence $W_1=S_0,S_1,S_2,T,S_0$ gives a connection of length $|D|=\sqrt{12+3\sqrt3}$. For $n=3$ the family $O=B,S_1,T,S_0$ of Proposition~\ref{prop:O} works for $0<h<1$; at $h=1$ its line passes through $t_1$.
+
+\section{Boxes}\label{sec:boxes}
+
+For $n=4$ we have $\sigma=\sin\frac{\pi}{2}=1$ and $\gamma=0$ in Section~\ref{sec:large}, so $G(a,c)$ works if and only if $0<ac-h^2<h+\min(a,c)$, and $K(a,c)$ if and only if $h<ac-h^2<2h+a$.
+
+\begin{proposition}\label{prop:boxexist}
+The box $P(4,h)$ has a closed saddle connection for every $h\in(0,1)\cup(1,2)\cup(2,\infty)$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:F} with $m=2$, the face sequence $F_2=B,S_1,T,S_3,B,S_2,S_1,T,S_0,B,S_2,T,S_0$ works for $0<h<h_F(4)=0.4574\ldots$ The criteria above give: $K(1,2)$ works for $\sqrt2-1<h<1$; $G(2,2)$ for $1<h<2$; $G(1,7)$ for $2<h<\sqrt7$; $K(3,4)$ for $\sqrt{10}-1<h<3$; $G(2,6)$ for $\frac12(\sqrt{41}-1)<h<2\sqrt3$; and $G(1,c)$, $c\equiv3\pmod4$, for $h^2<c<h^2+h+1$. For $h>3$ the last interval has length $h+1>4$ and contains such a $c$. Since $\sqrt2-1<0.4574$, $\sqrt{10}-1<\sqrt7$, $\frac12(\sqrt{41}-1)<3<2\sqrt3$, these ranges cover $(0,1)\cup(1,2)\cup(2,\infty)$.
+\end{proof}
+
+\begin{proposition}[computer-assisted]\label{prop:box2}
+The surface of the $1\times1\times2$ box $P(4,2)$ has no closed saddle connection. The same computation shows that the cube $P(4,1)$ has none.
+\end{proposition}
+
+The statement about the cube is the theorem of \cite{AAH,DDTY,Fu,Tr}; we include it as a check of the method. The proof reduces the question to a finite computation with an origami (square-tiled surface); for origamis and the action of $\mathrm{SL}(2,\mathbb{Z})$ on them see \cite{Sch}, and \cite{AAH} for the use of square-tiled covers in the study of the cube.
+
+Let $d$ be a positive integer (we need $d=1,2$, and $d=3$ as a check) and let $\Omega$ be the surface of $[0,1]^2\times[0,d]$, tiled by $2+4d$ unit squares that are glued edge to edge by isometries preserving the square grid. The holonomy of the flat metric of $\Omega$ consists of rotations by multiples of $\pi/2$. Let $X$ be the canonical translation cover of $\Omega$: a point of $X$ is a point of $\Omega$ together with a choice of one of the four directions of the grid at that point, called east, transported continuously. Then $X$ is tiled by $4(2+4d)$ unit squares, it is a translation surface given by two permutations $r$ and $u$ of its squares (the right and the upper neighbour), and $X\to\Omega$ is a covering of degree $4$ branched over the vertices, with deck group $\mathbb{Z}/4$ acting by rotation of the chosen direction.
+
+Over a point of $\Omega$ of cone angle $2\pi$, including the lattice points in the interior of the long edges when $d\ge2$, the cover is unbranched and the preimages are regular points. A vertex of the box has cone angle $3\pi/2$, so the holonomy of a small loop around it is a rotation by $\pi/2$, which generates $\mathbb{Z}/4$; hence the vertex has exactly one preimage, a cone point of angle $6\pi$. By the Riemann--Hurwitz formula $\chi(X)=4\cdot2-8\cdot3=-16$, so $X$ has genus $9$. The singular points of $X$ are exactly the $8$ preimages of the vertices.
+
+The proof of Proposition~\ref{prop:box2} rests on the following reduction: $\Omega$ has a closed saddle connection if and only if some origami in the orbit of $X$ has a horizontal saddle connection that ends at its starting point.
+
+Let $v$ be a vertex and $\tilde v$ its unique preimage. A closed saddle connection of $\Omega$ at $v$ lifts to a straight segment of $X$ from $\tilde v$ to $\tilde v$ with no singular point in its interior, that is, to a saddle connection of $X$ from $\tilde v$ to itself. Conversely, such a saddle connection projects to a closed saddle connection at $v$. So $\Omega$ has a closed saddle connection if and only if $X$ has a saddle connection from a singular point to itself. The singular points lie at lattice points, so the holonomy vector of every saddle connection is an integer multiple of a primitive vector $(p,q)\in\mathbb{Z}^2$.
+
+For $M\in\mathrm{SL}(2,\mathbb{Z})$ let $M\cdot X$ be the translation surface obtained by composing the charts of $X$ with $M$; it is again an origami, because $X$ is a cover of the torus $\mathbb{R}^2/\mathbb{Z}^2$ branched over one point and $M$ induces an automorphism of this torus fixing that point. The affine map $X\to M\cdot X$ with derivative $M$ maps singular points to singular points and saddle connections in direction $(p,q)$ to saddle connections in direction $M(p,q)$, and it preserves whether the two ends coincide. Since $\mathrm{SL}(2,\mathbb{Z})$ acts transitively on primitive vectors, $X$ has a saddle connection from a singular point to itself if and only if some origami in the orbit $\mathrm{SL}(2,\mathbb{Z})\cdot X$ has a horizontal one. Origamis are taken up to renumbering of the squares: two origamis are the same if a bijection between their squares carries the permutations of one to those of the other. The orbit is finite, since there are finitely many origamis with a given number of squares. The matrices $\tau_1=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$ and $\tau_2=\bigl(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\bigr)$ generate $\mathrm{SL}(2,\mathbb{Z})$, and a finite set closed under two bijections is closed under their inverses; hence the orbit is the smallest set containing $X$ and closed under $\tau_1$ and $\tau_2$.
+
+On permutations, $\tau_1$ replaces $(r,u)$ by $(r,\,u\circ r^{-1})$ and $\tau_2$ replaces $(r,u)$ by $(r\circ u^{-1},\,u)$; in both cases every square keeps its bottom-left corner, so the corner of every square in every origami of the orbit is known as a point of $X$. The bottom-left corners of two squares are the same point of the origami if and only if the two squares lie in the same orbit of the commutator $u\circ r\circ u^{-1}\circ r^{-1}$, and the cone angle at that point is $2\pi$ times the length of this orbit.
+
+A horizontal saddle connection leaves a singular point along the bottom edge of a square whose bottom-left corner is that point and runs to the right until the first square whose bottom-left corner is singular; since $r$ is a permutation of a finite set, this happens after finitely many squares.
+
+\begin{proof}[Proof of Proposition~\ref{prop:box2} (computer-assisted)]
+A program (Section~\ref{sec:computation}) builds $X$ from the adjacency of the unit squares of $\Omega$: for each square and each choice of east it finds the right and the upper neighbour, within the same face of the box or across an edge of the box. It computes the orbit of $X$ under $\tau_1$ and $\tau_2$ with each square carrying the label of its bottom-left box vertex (or a mark for a regular point), and lists for every labelled origami of the orbit the horizontal saddle connections leaving each of its $8$ singular points; each singular point has angle $6\pi$, so it has $3$ of them. Whether such a connection ends at its starting point is decided on the origami, by comparing the points at its two ends, and the labels of the two ends give the same answer for every connection. For $d=1$ ($24$ squares) the orbit of $X$ has $9$ elements, there are $9$ labelled origamis, and none of their $216$ horizontal saddle connections ends at its starting point. For $d=2$ ($40$ squares) the orbit of $X$ has $27$ elements, there are $54$ labelled origamis, and none of their $1296$ horizontal saddle connections ends at its starting point. By the reduction above, neither box has a closed saddle connection.
+\end{proof}
+
+As a check in a case where closed saddle connections exist, we ran the program for $d=3$ ($56$ squares). The orbit of $X$ has $162$ elements and there are $324$ labelled origamis; $352$ of their $7776$ horizontal saddle connections end at their starting point, in $22$ of the labelled origamis. This agrees with Proposition~\ref{prop:boxexist}: $G(2,6)$ works on $P(4,3)$, with $D=(5,9)$.
+
+\section{Proof of the main theorem}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $n\ge3$ and $h>0$. For the existence statements it suffices, by Section~\ref{sec:setting} and Lemma~\ref{lem:criterion}, to find a face sequence that works on $P(n,h)$.
+\begin{itemize}
+\item $n=3$: Proposition~\ref{prop:tri}.
+\item $n=4$: for $h\notin\{1,2\}$ Proposition~\ref{prop:boxexist}; for $h=1$ and $h=2$ there is no closed saddle connection by Proposition~\ref{prop:box2} (for $h=1$ also by \cite{AAH,DDTY,Fu,Tr}).
+\item $n\ge19$ odd or $n\ge60$ even: Lemma~\ref{lem:glue}.
+\item $5\le n\le17$ odd or $6\le n\le58$ even: for $0<h<h_*(n)$ Proposition~\ref{prop:O} or Theorem~\ref{thm:F}; for $h\in[h_0,h_k]$ the chain of Proposition~\ref{prop:chains}; for $h>H_n$ Corollary~\ref{cor:large}. Since $h_0<h_*(n)$ and $h_k>H_n$, these three ranges cover $(0,\infty)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:unit}]
+The cube has no closed saddle connection \cite{AAH,DDTY,Fu,Tr}. For $n=3$, $W_1$ works at $h=1$ by Proposition~\ref{prop:tri}. For odd $n\ge5$, $O$ works at $h=1$ by Proposition~\ref{prop:O}, since $2\sin\frac{\pi}{2n}<2\sin\frac{\pi}{6}=1$. For $n=6$ the listed sequence is $G(1,5)$; here $\sigma=\frac{\sqrt3}{2}$, $\gamma=\frac12$, and at $h=1$ Theorem~\ref{thm:G} requires $0<\Phi=2\sqrt3-3<\frac12+\frac{\sqrt3}{2}$, which holds. For $n=8$ the listed sequence is $K(2,5)$; here $\sigma=\gamma=\frac{\sqrt2}{2}$, and at $h=1$ Proposition~\ref{prop:K} requires $1<\Phi=\sqrt2<2+\frac{\sqrt2}{2}$, which holds. For even $n\ge10$, $F_m$ works at $h=1$ by Theorem~\ref{thm:F}, since $h_F(n)>0.3316\cdot10/\pi>1$.
+\end{proof}
+
+\section{Shortest closed saddle connections at unit height}\label{sec:shortest}
+
+\begin{compresult}\label{cr:shortest}
+For $n=3$ and $5\le n\le16$, the shortest closed saddle connection on $P(n,1)$ has the length given in Table~\ref{tab:shortest}, and the listed face sequence carries one of this length. On $P(3,1)$ there are exactly $8$ oriented closed saddle connections at $b_0$ of length at most $10$: four of length $\sqrt{12+3\sqrt3}=4.1468\ldots$ and four of length $7.0279\ldots$, the latter crossing $B,S_1,S_0,T,S_1,S_2,S_0,S_1,S_2$ or an image of it under a symmetry of the prism fixing $b_0$ or under reversal.
+\end{compresult}
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}rllr@{}}
+\toprule
+$n$ & length & faces crossed from $b_0$ to $b_0$ & $L_n$\\
+\midrule
+3 & $4.146824$ \ $=\sqrt{12+3\sqrt3}$ & $S_0,S_1,S_2,T,S_0$ & 40\\
+5 & $4.921924$ \ (Prop.~\ref{prop:O}) & $B,S_2,T,S_0$ & 12\\
+6 & $5.988022$ \ $=\sqrt{22+8\sqrt3}$ & $B,S_2,T,S_4,S_5$ & 12\\
+7 & $6.297220$ \ (Prop.~\ref{prop:O}) & $B,S_3,T,S_0$ & 12\\
+8 & $7.981133$ \ $=\sqrt{34+21\sqrt2}$ & $B,S_1,S_2,T,S_4,S_5,B$ & 12\\
+9 & $7.618655$ \ (Prop.~\ref{prop:O}) & $B,S_4,T,S_0$ & 12\\
+10 & $9.809873$ & $B,S_2,S_3,T,S_6,B$ & 12\\
+11 & $8.919096$ \ (Prop.~\ref{prop:O}) & $B,S_5,T,S_0$ & 13\\
+12 & $12.207920$ \ $=\sqrt{104+26\sqrt3}$ & $K(3,8)=B,S_1,S_2,S_3,T,S_4,\dots,S_{11}$ & 14\\
+13 & $10.209488$ \ (Prop.~\ref{prop:O}) & $B,S_6,T,S_0$ & 16\\
+14 & $13.110258$ & $B,S_3,S_4,T,S_8,S_9,B$ & 17\\
+15 & $11.494393$ \ (Prop.~\ref{prop:O}) & $B,S_7,T,S_0$ & 18\\
+16 & $14.852140$ & $B,S_4,S_5,T,S_{10},B$ & 19\\
+\bottomrule
+\end{tabular}
+\caption{Shortest closed saddle connections on $P(n,1)$. For odd $n\ge5$ the sequence is $O$ and the length is $(\sin^2\theta+(1+\cos\theta+\cot\frac{\theta}{2})^2)^{1/2}$ (Proposition~\ref{prop:O}). Lengths are rounded to six decimals. $L_n$ is the length up to which the search is exhaustive.}
+\label{tab:shortest}
+\end{table}
+
+The result comes from a search that follows all geodesics leaving $b_0$, face by face, keeping for each face the open interval of directions that reach it without meeting a vertex, and stops at length $L_n$. Every orientation test is first tried in floating-point arithmetic with a rigorous error bound. When the bound does not decide it, the search tests exactly whether the value is zero, by reduction modulo the cyclotomic polynomial of $\zeta$, and finds the sign of a nonzero value by interval arithmetic of increasing precision. An interval of directions is discarded only if its whole exit edge is farther than $L_n$ from $b_0$; this distance is computed in floating point, with a safety margin of $10^{-6}$. Every connection found is certified independently by Lemma~\ref{lem:criterion}, so the lengths in Table~\ref{tab:shortest} are lengths of closed saddle connections; the completeness of the search, and hence minimality, rests on the floating-point distance bound and on a single implementation, which is why we state this as a computational result rather than a theorem. The exact values for $n=6$, $8$ and $12$ are $|D|^2$ for the listed developments; for instance $D=(a,h)+(c+1-\iu h)w=(\frac72+\frac92\sqrt3,\ \frac{11}{2}-\frac12\sqrt3)$ for $K(3,8)$ at $h=1$ (proof of Proposition~\ref{prop:K}).
+
+\section{Remarks and open questions}\label{sec:remarks}
+
+\paragraph{Lengths at unit height.} For odd $5\le n\le15$ the shortest connection on $P(n,1)$ is given by the family $O$, of length $\frac{2n}{\pi}+2+O(\frac1n)$. We expect this for all odd $n\ge5$. For even $n$ the family $F_m$ gives connections of length $\frac{6n}{\pi}+O(1)$ at $h=1$, and much shorter ones exist. For $n=10$ the shortest connection crosses $B,S_3,T,S_6,S_7,B$ (an image of the sequence in Table~\ref{tab:shortest} under the reflection fixing $b_0$ and reversal), the member $k=1$ of the family $B,S_{2k+1},T,S_{4k+2},S_{4k+3},B$ on $P(6k+4,1)$, $k\ge1$. Every member of this family works on $P(6k+4,1)$. Put $u=(2k+1)\pi/(6k+4)$, $\rho=\sin u/\sin3u$, $\rho'=\sin2u/\sin3u$, $\omega=\pi/3-u$ and $\psi=\pi/3-2u$. The rule of Section~\ref{sec:setting} gives, in the development at $h=1$ placed with $A=b_0=0$, the endpoints of the glued edges and $E$:
+\[
+\begin{aligned}
+b_{2k+1}&=\rho e^{4\iu\omega}, & b_{2k+2}&=b_{2k+1}+e^{\iu\psi}, & t_{2k+1}&=b_{2k+1}+\iu e^{\iu\psi},\\
+t_{2k+2}&=t_{2k+1}+e^{\iu\psi}, & t_{4k+3}&=t_{2k+1}+\rho'e^{\iu\omega}, & t_{4k+2}&=t_{4k+3}-e^{\iu\pi/3},\\
+b_{4k+3}&=t_{4k+3}+e^{-\iu\pi/6}, & b_{4k+4}&=b_{4k+3}+e^{\iu\pi/3}, & E&=b_{4k+3}+\rho e^{4\iu\omega}=D.
+\end{aligned}
+\]
+The glued edges are $b_{2k+1}b_{2k+2}$, $t_{2k+1}t_{2k+2}$, $t_{4k+2}t_{4k+3}$, $b_{4k+3}t_{4k+3}$ and $b_{4k+3}b_{4k+4}$, and their endpoints $v$ satisfy $4\sin3u\,\Delta(D,v)=\sin^2u\,R_v$, where
+\[
+\begin{array}{@{}ll@{\qquad}ll@{}}
+v & R_v & v & R_v\\
+b_{2k+1} & 16\sin(u+\frac\pi4)\sin(2u+\frac\pi4) & b_{2k+2} & -16\cos u\\
+t_{2k+1} & 32\sqrt2\cos^2u\,\sin(u+\frac\pi4) & t_{2k+2} & -16\sin(u-\frac\pi4)\sin(2u+\frac\pi4)\\
+t_{4k+3} & 16\sqrt2\cos u\,\sin(2u+\frac\pi4) & t_{4k+2} & -16\sin(u-\frac\pi4)\bigl(\sqrt2+3\sin(2u+\frac\pi4)\bigr)\\
+b_{4k+4} & 64\cos u\,\sin(u-\frac\pi4)\sin(u+\frac\pi4) & b_{4k+3} & -16\sin(u+\frac\pi4)\sin(2u+\frac\pi4)
+\end{array}
+\]
+For $\pi/4<u<\pi/3$ the numbers $\sin u$, $\sin3u$, $\cos u$, $\sin(u-\frac\pi4)$, $\sin(u+\frac\pi4)$ and $\sin(2u+\frac\pi4)$ are positive, so $\Delta(D,v)$ is positive for the four endpoints on the left and negative for the four on the right, and each glued edge has one endpoint of each kind; hence \eqref{eq:sep} holds at all five glued edges. This interval contains $u$ for every $k\ge1$, since $3u=\pi-\pi/(6k+4)$ and $u\ge3\pi/10$. The same computation, from the positions above, is formally verified in the Lean files of the supplementary material (Section~\ref{sec:computation}). The length of the connection is $\frac{3\sqrt3}{2\pi}n+O(1)$ for $n=6k+4$. The growth rate of the shortest length for even $n$ is open.
+
+\paragraph{Open questions.}
+\begin{enumerate}
+\item Does the family $O$ give the shortest closed saddle connection on $P(n,1)$ for every odd $n\ge5$? What is $\lim\ell_n/n$ for even $n$, where $\ell_n$ is the length of the shortest closed saddle connection on $P(n,1)$, if it exists?
+\item How many closed saddle connections of length at most $L$ does $P(n,h)$ have, and how does this number grow with $L$? Already for $P(3,1)$, Computational result~\ref{cr:shortest} only counts them up to length $10$.
+\item Which other families of convex polyhedra with regular faces have closed saddle connections, for example the antiprisms over regular $n$-gons?
+\end{enumerate}
+
+\section{The computation}\label{sec:computation}
+
+The computer-assisted parts of the proof are Proposition~\ref{prop:chains} and Proposition~\ref{prop:box2}. The programs are written in Python and use exact integer arithmetic and the interval arithmetic of mpmath \cite{mpmath}.
+
+\paragraph{Chains.} The supplementary data list, for each $n$ in Proposition~\ref{prop:chains}, the numbers $h_0,\dots,h_k$ and the face sequences $\Sigma_1,\dots,\Sigma_k$. The verification program reads them and certifies every piece as described in Section~\ref{sec:middle}, together with the inequalities $h_0<h_*(n)$ and $h_k>H_n$. For each of the $1842$ pieces of the form $G(a,c)$ or $K(a,c)$ it also proves the inequalities of Theorem~\ref{thm:G} or Proposition~\ref{prop:K} on $[h_{i-1},h_i]$, without using the development, and it accepts a chain only if both certifications succeed for every such piece.
+
+\paragraph{Boxes.} The second program builds the origami $X$ for $d=1,2,3$ and carries out the orbit computation of Section~\ref{sec:boxes} in exact integer arithmetic, on origamis whose squares carry the labels of their bottom-left box vertices; two such origamis are the same element of the orbit if a relabelling of the squares carries one to the other together with the labels.
+
+\paragraph{Shortest connections.} The search of Section~\ref{sec:shortest} is not part of the proof of Theorem~\ref{thm:main}; the list of the connections it finds and the program that certifies each of them are included in the supplementary material.
+
+\paragraph{Formal verification.} The supplementary material also contains a formalization in Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}. It takes the vertex positions of the developments, as written in this paper, as definitions and proves from them the sign analyses and inequalities of Proposition~\ref{prop:O}, Lemma~\ref{lem:Fvalues}, Theorem~\ref{thm:F}, Theorem~\ref{thm:G}, Proposition~\ref{prop:K}, Corollary~\ref{cor:large}, Lemma~\ref{lem:glue}, Proposition~\ref{prop:tri} and Proposition~\ref{prop:boxexist} and of the unit-height family of Section~\ref{sec:remarks}. The Lean kernel also repeats the finite computation of Proposition~\ref{prop:box2} for the cube and the $1\times1\times2$ box; the permutation tables of the cover $X$ are data produced by our program. Not formalized are Lemma~\ref{lem:criterion}, the developments themselves (in particular Lemma~\ref{lem:Fdev}), Proposition~\ref{prop:chains}, the fact that the tables describe the cover, and the reduction of Section~\ref{sec:boxes}.
+
+The supplementary README lists, for each computer-assisted statement of the paper, the program, the command that runs it and the expected output.
+
+\section*{Funding}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of generative AI use}
+Bal\'azs Pej\'o, working with Claude Opus 5.5, found the results of this paper. Claude Opus 5.5 wrote the arguments, the programs and the text, and Claude Fable 5.2 and Claude Mythos 5.2 checked them. The author is responsible for the content of the paper.
+
+\section*{Disclosure statement}
+The author reports there are no competing interests to declare.
+
+\section*{Data availability statement}
+The programs, the data and the Lean files for the computer-assisted and formally verified parts of the paper, together with README files that explain how to run them, are available as supplementary material.
+
+\begin{thebibliography}{99}
+\bibitem{AA} J.~S. Athreya and D. Aulicino, A trajectory from a vertex to itself on the dodecahedron, \emph{Amer. Math. Monthly} \textbf{126} (2019), no.~2, 161--162. doi:10.1080/00029890.2019.1538475.
+\bibitem{AAH} J.~S. Athreya, D. Aulicino and W.~P. Hooper, Platonic solids and high genus covers of lattice surfaces, with an appendix by A. Randecker, \emph{Experiment. Math.} \textbf{31} (2022), no.~3, 847--877. doi:10.1080/10586458.2020.1712564.
+\bibitem{DDTY} D. Davis, V. Dods, C. Traub and J. Yang, Geodesics on the regular tetrahedron and the cube, \emph{Discrete Math.} \textbf{340} (2017), no.~1, 3183--3196. doi:10.1016/j.disc.2016.07.004.
+\bibitem{Fu} D. Fuchs, Geodesics on regular polyhedra with endpoints at the vertices, \emph{Arnold Math. J.} \textbf{2} (2016), no.~2, 201--211. doi:10.1007/s40598-016-0040-z.
+\bibitem{GLS} X. Gong, Z. Lin and A. Sanchez, Translation surfaces arising from right regular prisms, preprint (2026), arXiv:2605.06967.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in: \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381. doi:10.1145/3372885.3373824.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in: \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science, Springer, 2021, 625--635. doi:10.1007/978-3-030-79876-5\_37.
+\bibitem{mpmath} The mpmath development team, mpmath: a Python library for arbitrary-precision floating-point arithmetic (version 1.3.0), 2023, \url{https://mpmath.org/}.
+\bibitem{Sch} G. Schmith\"usen, An algorithm for finding the Veech group of an origami, \emph{Experiment. Math.} \textbf{13} (2004), no.~4, 459--472. doi:10.1080/10586458.2004.10504555.
+\bibitem{Tr} S. Troubetzkoy, Vertex to vertex geodesics on Platonic solids, \emph{Amer. Math. Monthly} \textbf{130} (2023), no.~4, 379--382. doi:10.1080/00029890.2023.2172298.
+\end{thebibliography}
+
+\end{document}
