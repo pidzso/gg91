@@ -2,7 +2,7 @@
 
 Usage:  python programs/shortest_search.py [--n N ...] [--L LENGTH] [--out FILE]
 
-Without --n it runs n = 3, 5, 6, ..., 16 with the bounds L_n of Table 5 of the paper (40 for n = 3, 12
+Without --n it runs n = 3, 5, 6, ..., 16 with the bounds L_n of Table 4 of the paper (40 for n = 3, 12
 for 5 <= n <= 10, then 13, 14, 16, 17, 18, 19 for n = 11, ..., 16); --L overrides the bound for every n.
 For each n it writes a block
 

@@ -38,8 +38,8 @@ def h_star(n):
     if n % 2:
         return 1 / (2 * IV.sin(IV.pi / (2 * n)))
     c = IV.cos(IV.pi / n)
-    x8 = (IV.sqrt((1 + c ** 2) ** 2 + 12 * c ** 2) - (1 + c ** 2)) / (6 * c)
-    return x8 / IV.sin(IV.pi / n)
+    xF = (IV.sqrt((1 + c ** 2) ** 2 + 12 * c ** 2) - (1 + c ** 2)) / (6 * c)
+    return xF / IV.sin(IV.pi / n)
 
 
 def H_large(n):

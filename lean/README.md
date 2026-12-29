@@ -37,7 +37,7 @@ Here `sigma, gamma` are reals with `sigma > 0`, `sigma^2 + gamma^2 = 1` (in the 
 | `cor_window` | Corollary 4.4 | For `sigma > 0`, `gamma >= 0`, `sigma^2 + gamma^2 = 1`, an integer `n >= 2` and `h > (n-1) sigma`: with `a = floor(h lambda) + 1`, `a' = a - h lambda`, `H' = h/sigma`, every integer `c` with `a + c` divisible by `n` and `h lambda + H'^2/a' < c < h lambda + (H'^2 + H')/a' + 1` satisfies `c >= a >= 1` and the inequalities of Theorem 4.2, and such a `c` exists. |
 | `cor_large` | Corollary 4.4 | For `n >= 4` and `h > H_n = (n-1) sin(2pi/n)` there are natural `a, c >= 1` with `a + c` divisible by `n` such that `G(a,c)` works (with `sigma = sin(2pi/n)`, `gamma = cos(2pi/n)`). |
 | `H_lt_two_pi` | Corollary 4.4 | `(n-1) sin(2pi/n) < 2pi` for `n >= 2`. |
-| `hF4_eq` | Theorem 3.4 at `n = 4` | The formula `x_8 / sin(pi/4)` with `c = cos(pi/4)` equals `(sqrt 33 - 3)/6 = 0.4574...`. |
+| `hF4_eq` | Theorem 3.4 at `n = 4` | The formula `x_F / sin(pi/4)` with `c = cos(pi/4)` equals `(sqrt 33 - 3)/6 = 0.4574...`. |
 | `box_K12`, `box_G22`, `box_G17`, `box_K34`, `box_G26`, `box_G1c` | Proposition 7.1 | With `sigma = 1`, `gamma = 0` and `h > 0`: `K(1,2)` works iff `sqrt 2 - 1 < h < 1`; `G(2,2)` iff `1 < h < 2`; `G(1,7)` iff `2 < h < sqrt 7`; `K(3,4)` iff `sqrt 10 - 1 < h < 3`; `G(2,6)` iff `(sqrt 41 - 1)/2 < h < 2 sqrt 3`; `G(1,c)` (`c >= 1`) iff `h^2 < c < h^2 + h + 1`. |
 | `exists_c` | Proposition 7.1 | For `h > 3` there is a natural `c = 3 mod 4` with `h^2 < c < h^2 + h + 1`. |
 | `box_cover` | Proposition 7.1 | Every `h > 0` with `h != 1, 2` satisfies `h < (sqrt 33 - 3)/6` (the range of `F_2`) or one of `K(1,2)`, `G(2,2)`, `G(1,7)`, `K(3,4)`, `G(2,6)`, `G(1,c)` with `c = 3 mod 4` works. |
@@ -55,18 +55,18 @@ Definitions (proof of Proposition 6.1): for `W_k` (`k >= 1`) the band `[0,3k] x 
 
 ### `SmallHeights.lean`: Proposition 3.1, Lemma 3.3, Theorem 3.4, Lemma 5.1
 
-Definitions: for `O = B, S_m, T, S_0` the positions of the proof of Proposition 3.1 with parameters `s, c, eta` (`s = sin theta`, `c = cos theta`, `2 s eta = 1 + c`); for `F_m` the positions of Table 1 with parameters `s, c, kappa` (`s kappa = c`, `sigma = 2sc`, `gamma = 1 - 2s^2`), `Fvals` the 24 entries of Table 2, `Fconds` the conditions `C_2, C_3, C_4, C_5, C_7, C_8, C_10, C_12` with `x = s h`, `x8 c` the root formula of Theorem 3.4 and `hF n = x8(cos(pi/n)) / sin(pi/n)`.
+Definitions: for `O = B, S_m, T, S_0` the positions of the proof of Proposition 3.1 with parameters `s, c, eta` (`s = sin theta`, `c = cos theta`, `2 s eta = 1 + c`); for `F_m` the positions of Table 1 with parameters `s, c, kappa` (`s kappa = c`, `sigma = 2sc`, `gamma = 1 - 2s^2`), `Fcrit` the critical condition (2) of Lemma 3.3, `xF c` the root formula of Theorem 3.4 and `hF n = xF(cos(pi/n)) / sin(pi/n)`.
 
 | Lean | Paper | Meaning |
 |---|---|---|
-| `O_values` | proof of Prop 3.1 | The six sign values of `O`, computed from the positions. |
+| `O_values` | Proposition 3.1 | The six sign values of `O`, computed from the positions. |
 | `O_works` | Proposition 3.1 | For `s > 0`, `c >= 1/2`, `s^2 + c^2 = 1`, `h > 0`: `O` works iff `2h^2(1 - c) < 1`. |
 | `O_works_n` | Proposition 3.1 | For `n >= 3`, `theta = pi/n`, `h > 0`: `O` works iff `h < 1/(2 sin(pi/(2n)))`. |
-| `F_values` | Lemma 3.3 | `s Delta(D, v)` equals the entry of Table 2 for all 24 endpoints, from the positions of Table 1. |
-| `F_works` | Theorem 3.4 | For `s, c > 0`, `s^2 + c^2 = 1`, `h > 0`: `F_m` works iff the eight conditions `C_k` hold. |
-| `C8_iff`, `F_binding` | Theorem 3.4 | `C_8` iff `s h < x_8`; if `c^2 >= 3/4` or `c^2 = 1/2`, the eight conditions hold iff `C_8` holds. |
-| `F_works_n` | Theorem 3.4 | For `n = 4` or `n >= 6` and `h > 0`: `F_m` (with `s = sin(pi/n)`, `c = cos(pi/n)`, `kappa = c/s`) works iff `h < h_F(n)`. |
-| `x8_gt` | Theorem 3.4 | `x_8 > 0.3316` when `3/4 <= c^2` and `0 < c <= 1`. |
+| `first_column`, `last_column` | proof of Lemma 3.3 | Condition (1) at a horizontal glued edge: in the first column (`e_1, ..., e_4`, height `y > 0`) it holds if `D_x y < D_y`; in the last column (`e_8, ..., e_12`, distance `d > 0` below `E`) it holds iff `D_x d < D_y`. |
+| `F_critical` | Lemma 3.3 | For `s, c > 0`, `s^2 + c^2 = 1`, `gamma >= 0`, `h > 0`: condition (1) holds at all twelve glued edges iff `D_x (2 kappa + 3h) < D_y`. |
+| `Q_neg_iff`, `Fcrit_iff` | Theorem 3.4 | For `x > 0`: `Q(x) < 0` iff `x < x_F`; the critical condition holds iff `s h < x_F`. |
+| `F_works_n` | Theorem 3.4 | For `n >= 4` and `h > 0`: `F_m` (with `s = sin(pi/n)`, `c = cos(pi/n)`, `kappa = c/s`) works iff `h < h_F(n)`. |
+| `xF_gt` | Theorem 3.4 | `x_F > 0.3316` when `3/4 <= c^2` and `0 < c <= 1`. |
 | `glue_odd` | Lemma 5.1 | For `n >= 19`: `(n-1) sin(2pi/n) < 1/(2 sin(pi/(2n)))`. |
 | `glue_even` | Lemma 5.1 | For `n >= 60`: `(n-1) sin(2pi/n) < h_F(n)`. |
 
@@ -91,8 +91,8 @@ The kernel checks (`decide +kernel`) are split into chunks (`*_c0`, `*_c1`, ...)
 - Lemma 2.1 (the criterion: condition (1) at every glued edge gives a closed saddle connection) and Section 2 in general: the surface of the prism, developments, geodesics.
 - The developments: that the positions defined in `FamilyY.lean`, `LargeHeights.lean`, `Triangular.lean` and `SmallHeights.lean` are the vertex positions of the developments of the face sequences (Lemma 3.2 and the position computations in the proofs of Propositions 3.1, 4.3, 6.1, Theorem 4.2 and the Section 10 remark), and that the listed face sequences are face sequences with `b_0` on the first and last face.
 - That the tables of `BoxOrbit1.lean` and `BoxOrbit2.lean` describe the translation cover of the box surface, and the reduction in Section 7 from closed saddle connections of the box to horizontal saddle connections of the origamis in the orbit (including the facts about `SL(2,Z)`, cone angles and the Riemann-Hurwitz count). The tables are data produced by the construction of `programs/box_orbit.py` (the adjacency of the unit squares of the box surface).
-- Proposition 5.3 (the chains; computer-assisted with interval arithmetic) and Table 4.
-- The assembly of Theorem 1.1 and Corollary 1.2 from the parts, the bounds `h_F(n) = n/(3pi) + O(1/n)` and the numerical values of `h_F` in Theorem 3.4 other than `h_F(4)`, the length formulas, Computational result 9.1, and the remarks of Section 10 other than the sign computation of the unit-height family.
+- Proposition 5.3 (the chains; computer-assisted with interval arithmetic) and Table 3.
+- The assembly of Theorem 1.1 and Corollary 1.2 from the parts, the bound `h_F(n) > 0.3316 n/pi` for `6 <= n < 60` (only `x_F > 0.3316` is proved there), the asymptotics `h_F(n) = n/(3pi) + O(1/n)` and the numerical values of `h_F` in Theorem 3.4 other than `h_F(4)`, the length formulas, Computational result 9.1, and the remarks of Section 10 other than the sign computation of the unit-height family.
 
 ## Versions
 

@@ -134,6 +134,133 @@ If $\varphi_0$ is chosen so that one edge of $\Pi_0$ has direction $0$, then eve
 
 \section{Small heights}\label{sec:small}
 
+This section treats two families of face sequences, one for odd and one for even $n$. In both, a single vertex decides whether the sequence works: if the segment $AE$ passes that vertex on the correct side, it passes all the others on the correct side. Figure~\ref{fig:O} shows an example of each, with this critical vertex circled.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[b]{0.36\textwidth}\centering\begin{tikzpicture}[scale=1.15,face/.style={draw=black!55,thin,fill=black!4},glued/.style={very thick,black!75},lab/.style={font=\scriptsize,inner sep=2.5pt},L/.style={circle,fill=black,inner sep=0pt,minimum size=3pt},R/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=3pt}]
+\draw[face] (0.000,0.000) -- (0.901,0.434) -- (1.123,1.409) -- (0.500,2.191) -- (-0.500,2.191) -- (-1.123,1.409) -- (-0.901,0.434) -- cycle;
+\draw[face] (-0.500,2.191) -- (0.500,2.191) -- (0.500,3.791) -- (-0.500,3.791) -- cycle;
+\draw[face] (0.000,5.981) -- (-0.901,5.547) -- (-1.123,4.572) -- (-0.500,3.791) -- (0.500,3.791) -- (1.123,4.572) -- (0.901,5.547) -- cycle;
+\draw[face] (-0.694,7.423) -- (-1.595,6.989) -- (-0.901,5.547) -- (0.000,5.981) -- cycle;
+\draw[glued] (-0.500,2.191) -- (0.500,2.191);
+\draw[glued] (-0.500,3.791) -- (0.500,3.791);
+\draw[glued] (-0.901,5.547) -- (0.000,5.981);
+\draw[thick] (0.000,0.000) -- (-0.694,7.423);
+\node at (0.450,1.152) {\footnotesize $B$};
+\node at (0.220,2.891) {\footnotesize $S_{3}$};
+\node at (0.450,4.829) {\footnotesize $T$};
+\node at (-1.098,6.585) {\footnotesize $S_{0}$};
+\node[L] at (-0.500,2.191) {};
+\node[lab,left] at (-0.500,2.191) {$b_{3}$};
+\node[R] at (0.500,2.191) {};
+\node[lab,right] at (0.500,2.191) {$b_{4}$};
+\node[L] at (-0.500,3.791) {};
+\node[lab,left=2pt] at (-0.500,3.791) {$t_{3}$};
+\draw[thick] (-0.500,3.791) circle[radius=0.096];
+\node[R] at (0.500,3.791) {};
+\node[lab,right] at (0.500,3.791) {$t_{4}$};
+\node[L] at (-0.901,5.547) {};
+\node[lab,left] at (-0.901,5.547) {$t_{1}$};
+\node[R] at (0.000,5.981) {};
+\node[lab,above right] at (0.000,5.981) {$t_{0}$};
+\fill (0.000,0.000) circle[radius=1.6pt] node[lab,below] {$A=b_0$};
+\fill (-0.694,7.423) circle[radius=1.6pt] node[lab,above] {$E=b_0$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.56\textwidth}\centering\begin{tikzpicture}[scale=0.92,face/.style={draw=black!55,thin,fill=black!4},glued/.style={very thick,black!75},lab/.style={font=\scriptsize,inner sep=2.5pt},L/.style={circle,fill=black,inner sep=0pt,minimum size=3pt},R/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=3pt}]
+\draw[face] (0.000,0.000) -- (1.000,0.000) -- (1.500,0.866) -- (1.000,1.732) -- (-0.000,1.732) -- (-0.500,0.866) -- cycle;
+\draw[face] (-0.000,1.732) -- (1.000,1.732) -- (1.000,2.182) -- (-0.000,2.182) -- cycle;
+\draw[face] (-0.000,3.914) -- (-0.500,3.048) -- (-0.000,2.182) -- (1.000,2.182) -- (1.500,3.048) -- (1.000,3.914) -- cycle;
+\draw[face] (1.000,4.364) -- (-0.000,4.364) -- (-0.000,3.914) -- (1.000,3.914) -- cycle;
+\draw[face] (-0.000,4.364) -- (1.000,4.364) -- (1.500,5.230) -- (1.000,6.096) -- (-0.000,6.096) -- (-0.500,5.230) -- cycle;
+\draw[face] (1.000,6.096) -- (1.500,5.230) -- (1.890,5.455) -- (1.390,6.321) -- cycle;
+\draw[face] (0.500,6.962) -- (1.000,6.096) -- (1.390,6.321) -- (0.890,7.187) -- cycle;
+\draw[face] (2.390,8.053) -- (1.390,8.053) -- (0.890,7.187) -- (1.390,6.321) -- (2.390,6.321) -- (2.890,7.187) -- cycle;
+\draw[face] (2.390,8.503) -- (1.390,8.503) -- (1.390,8.053) -- (2.390,8.053) -- cycle;
+\draw[face] (2.390,8.503) -- (2.890,9.369) -- (2.390,10.235) -- (1.390,10.235) -- (0.890,9.369) -- (1.390,8.503) -- cycle;
+\draw[face] (1.390,10.235) -- (2.390,10.235) -- (2.390,10.685) -- (1.390,10.685) -- cycle;
+\draw[face] (2.390,12.417) -- (1.390,12.417) -- (0.890,11.551) -- (1.390,10.685) -- (2.390,10.685) -- (2.890,11.551) -- cycle;
+\draw[face] (2.390,12.867) -- (1.390,12.867) -- (1.390,12.417) -- (2.390,12.417) -- cycle;
+\draw[glued] (-0.000,1.732) -- (1.000,1.732);
+\draw[glued] (-0.000,2.182) -- (1.000,2.182);
+\draw[glued] (-0.000,3.914) -- (1.000,3.914);
+\draw[glued] (-0.000,4.364) -- (1.000,4.364);
+\draw[glued] (1.000,6.096) -- (1.500,5.230);
+\draw[glued] (1.000,6.096) -- (1.390,6.321);
+\draw[glued] (0.890,7.187) -- (1.390,6.321);
+\draw[glued] (1.390,8.053) -- (2.390,8.053);
+\draw[glued] (1.390,8.503) -- (2.390,8.503);
+\draw[glued] (1.390,10.235) -- (2.390,10.235);
+\draw[glued] (1.390,10.685) -- (2.390,10.685);
+\draw[glued] (1.390,12.417) -- (2.390,12.417);
+\draw[thick] (0.000,0.000) -- (2.390,12.867);
+\node at (0.850,0.866) {\footnotesize $B$};
+\node at (0.780,1.957) {\footnotesize $S_{2}$};
+\node at (0.950,3.048) {\footnotesize $T$};
+\node at (0.300,4.139) {\footnotesize $S_{5}$};
+\node at (0.100,5.230) {\footnotesize $B$};
+\node at (1.565,5.656) {\footnotesize $S_{3}$};
+\node at (0.825,6.742) {\footnotesize $S_{2}$};
+\node at (2.290,7.187) {\footnotesize $T$};
+\node at (2.090,8.278) {\footnotesize $S_{0}$};
+\node at (2.290,9.369) {\footnotesize $B$};
+\node at (1.640,10.460) {\footnotesize $S_{3}$};
+\node at (1.490,11.551) {\footnotesize $T$};
+\node at (1.690,12.642) {\footnotesize $S_{0}$};
+\node[L] at (-0.000,1.732) {};
+\node[lab,left] at (-0.000,1.732) {$b_{2}$};
+\node[R] at (1.000,1.732) {};
+\node[lab,right] at (1.000,1.732) {$b_{3}$};
+\node[L] at (-0.000,2.182) {};
+\node[lab,left] at (-0.000,2.182) {$t_{2}$};
+\node[R] at (1.000,2.182) {};
+\node[lab,right] at (1.000,2.182) {$t_{3}$};
+\node[L] at (-0.000,3.914) {};
+\node[lab,left] at (-0.000,3.914) {$t_{0}$};
+\node[R] at (1.000,3.914) {};
+\node[lab,right] at (1.000,3.914) {$t_{5}$};
+\node[L] at (-0.000,4.364) {};
+\node[lab,left] at (-0.000,4.364) {$b_{0}$};
+\node[R] at (1.000,4.364) {};
+\node[lab,right] at (1.000,4.364) {$b_{5}$};
+\node[L] at (1.000,6.096) {};
+\node[lab,below left] at (1.000,6.096) {$b_{3}$};
+\node[R] at (1.500,5.230) {};
+\node[lab,below right] at (1.500,5.230) {$b_{4}$};
+\node[R] at (1.390,6.321) {};
+\node[lab,right,yshift=3pt] at (1.390,6.321) {$t_{3}$};
+\node[L] at (0.890,7.187) {};
+\node[lab,above left] at (0.890,7.187) {$t_{2}$};
+\node[L] at (1.390,8.053) {};
+\node[lab,left=2pt] at (1.390,8.053) {$t_{1}$};
+\draw[thick] (1.390,8.053) circle[radius=0.120];
+\node[R] at (2.390,8.053) {};
+\node[lab,right] at (2.390,8.053) {$t_{0}$};
+\node[L] at (1.390,8.503) {};
+\node[lab,left] at (1.390,8.503) {$b_{1}$};
+\node[R] at (2.390,8.503) {};
+\node[lab,right] at (2.390,8.503) {$b_{0}$};
+\node[L] at (1.390,10.235) {};
+\node[lab,left] at (1.390,10.235) {$b_{3}$};
+\node[R] at (2.390,10.235) {};
+\node[lab,right] at (2.390,10.235) {$b_{4}$};
+\node[L] at (1.390,10.685) {};
+\node[lab,left] at (1.390,10.685) {$t_{3}$};
+\node[R] at (2.390,10.685) {};
+\node[lab,right] at (2.390,10.685) {$t_{4}$};
+\node[L] at (1.390,12.417) {};
+\node[lab,left] at (1.390,12.417) {$t_{1}$};
+\node[R] at (2.390,12.417) {};
+\node[lab,right] at (2.390,12.417) {$t_{0}$};
+\fill (0.000,0.000) circle[radius=1.6pt] node[lab,below] {$A=b_0$};
+\fill (2.390,12.867) circle[radius=1.6pt] node[lab,above] {$E=b_0$};
+\end{tikzpicture}
+\end{minipage}
+\caption{Left: the development of $O$ for $n=7$, $h=1.6$. Right: the development of $F_3$ for $n=6$, $h=0.45$. Glued edges are thick; the segment $AE$ has to pass to the right of every black endpoint and to the left of every white one. The circled vertex is the critical one.}
+\label{fig:O}
+\end{figure}
+
 \subsection{Odd \texorpdfstring{$n$}{n}: the family \texorpdfstring{$O$}{O}}
 
 \begin{proposition}\label{prop:O}
@@ -141,29 +268,16 @@ Let $n=2m+1\ge3$. The face sequence $O=B,S_m,T,S_0$ works on $P(n,h)$ if and onl
 \end{proposition}
 
 \begin{proof}
-The faces $B,S_m,T,S_0$ are distinct, consecutive ones share the edges $e_1=b_mb_{m+1}$, $e_2=t_mt_{m+1}$, $e_3=t_0t_1$, and $b_0$ lies on $B$ and on $S_0$. Write $s=\sin\theta$, $c=\cos\theta$ and $\eta=\frac12\cot\frac{\theta}{2}=\frac{1+c}{2s}$; note $2s\eta=1+c$.
+The faces $B,S_m,T,S_0$ are distinct, consecutive ones share the edges $e_1=b_mb_{m+1}$, $e_2=t_mt_{m+1}$, $e_3=t_0t_1$, and $b_0$ lies on $B$ and on $S_0$. Write $s=\sin\theta$, $c=\cos\theta$ and let $\eta=\frac12\cot\frac{\theta}{2}=\frac{1+c}{2s}$ be the height of the $n$-gon.
 
-Put $A=b_0=0$. Along $B$ the vertices $b_0,b_1,b_2,\dots$ follow each other clockwise; give $b_jb_{j+1}$ the direction $\pi-\theta-2j\theta$. Then
-\[
-b_m=\sum_{j=0}^{m-1}e^{\iu(\pi-(2j+1)\theta)}=e^{\iu(\pi-m\theta)}\frac{\sin m\theta}{\sin\theta},
-\]
-and since $m\theta=(\pi-\theta)/2$, this is $\frac{1}{2\sin(\theta/2)}e^{\iu(\pi+\theta)/2}=(-\frac12,\eta)$. The edge $e_1$ has direction $\pi-\theta-2m\theta=0$, so $b_{m+1}=(\frac12,\eta)$, and $B$ lies below $e_1$. The rectangle $S_m$ lies above $e_1$, so $t_m=(-\frac12,\eta+h)$ and $t_{m+1}=(\frac12,\eta+h)$. The polygon $T$ lies above $e_2$, and its boundary runs counterclockwise from $t_m$ through $t_{m+1},\dots,t_{2m},t_0$ with edge directions $2k\theta$, $k=0,\dots,m$; hence
-\[
-t_0=t_m+e^{\iu m\theta}\frac{\sin(m+1)\theta}{\sin\theta}=t_m+(\tfrac12,\eta)=(0,2\eta+h),
-\]
-and the next edge has direction $2(m+1)\theta=\pi+\theta$, so $t_1=(-c,\,2\eta+h-s)$. In $S_0$ the edge $t_1\to t_0$ has direction $\theta$ and the next edge $t_0\to b_0$ has direction $\theta+\pi/2$, so $E=t_0+h\,e^{\iu(\theta+\pi/2)}$ and
+\emph{Positions} (Figure~\ref{fig:O}, left). Put $A=b_0=0$ and let the opposite edge $b_mb_{m+1}$ of $B$ be horizontal and above $A$. Since $b_0,b_1,b_2,\dots$ follow each other clockwise along $B$, $b_m=(-\frac12,\eta)$ is its left and $b_{m+1}=(\frac12,\eta)$ its right endpoint. The rectangle $S_m$ stands on this edge: $t_m=(-\frac12,\eta+h)$, $t_{m+1}=(\frac12,\eta+h)$. The polygon $T$ stands on $t_mt_{m+1}$, and its highest vertex is the one opposite to this edge, $t_0=(0,2\eta+h)$. Along the counterclockwise boundary of $T$ the edge $t_m\to t_{m+1}$ has direction $0$ and $t_0\to t_1$ comes $m+1$ edges later, so it has direction $2(m+1)\theta=\pi+\theta$ and $t_1=(-c,\,2\eta+h-s)$. In $S_0$ the edge $t_1\to t_0$ has direction $\theta$ and the next edge $t_0\to b_0$ has direction $\theta+\pi/2$, so $E=t_0+h\,e^{\iu(\theta+\pi/2)}$ and
 \[
 D=(-hs,\;Y),\qquad Y=h(1+c)+2\eta .
 \]
-Hence $\Delta(D,w)=-hs\,w_y-Y\,w_x$, and with $2s\eta=1+c$ and $s^2+c^2=1$:
-\[
-\begin{aligned}
-&\Delta(D,b_m)=\eta, && \Delta(D,b_{m+1})=-hs\eta-Y/2,\\
-&\Delta(D,t_m)=\eta-h^2s, && \Delta(D,t_{m+1})=-hs(\eta+h)-Y/2,\\
-&\Delta(D,t_1)=2\eta c-h^2s, && \Delta(D,t_0)=-hs(2\eta+h).
-\end{aligned}
-\]
-The values at $b_{m+1}$, $t_{m+1}$, $t_0$ are negative and the value at $b_m$ is positive for all $h>0$. So \eqref{eq:sep} holds at $e_1$ always, at $e_2$ if and only if $h^2<\eta/s$, and at $e_3$ if and only if $h^2<2\eta c/s$. Here $\eta/s=\frac{1+c}{2s^2}=\frac{1}{2(1-c)}=\frac{1}{4\sin^2(\theta/2)}$ and $2\eta c/s=\frac{c}{1-c}$, and $\frac{c}{1-c}\ge\frac{1}{2(1-c)}$ because $c\ge\frac12$ for $n\ge3$. Hence all conditions hold if and only if $h<1/(2\sin\frac{\theta}{2})$. The length is $|D|$.
+
+\emph{The critical vertex.} The segment $AE$ rises from height $0$ to height $Y$, and at height $y$ its abscissa is $-hsy/Y$. By \eqref{eq:sep}, $O$ works if and only if it passes to the left of $b_{m+1},t_{m+1},t_0$ and to the right of $b_m,t_m,t_1$. The first three points have abscissa at least $0$ and positive height, so the segment always passes to their left. It passes to the right of $t_m$ if and only if $hs(\eta+h)/Y<\frac12$, that is, $2hs\eta+2h^2s<h(1+c)+2\eta$; since $2s\eta=1+c$, this says $h^2<\eta/s=1/(4\sin^2\frac\theta2)$, which is the condition of the proposition.
+
+Suppose that it holds. Then the segment passes to the right of $b_m$, which lies below $t_m$. Its distance from the vertical axis is proportional to the height and is less than $\frac12$ at the height $\eta+h$ of $t_m$, so at the height of $t_1$ it is less than $\frac12\cdot\frac{2\eta+h-s}{\eta+h}$, and this is at most $c$, because $2\eta(1-c)=(1-c^2)/s=s$ gives $2c(\eta+h)-(2\eta+h-s)=(2c-1)h\ge0$ for $n\ge3$. So it passes to the right of $t_1$ too. The length is $|D|$.
 \end{proof}
 
 For $n\ge5$ the bound exceeds $n/\pi$, since $\sin x<x$; for $n=3$ it is $1$. At $h=1$ the length is $(\sin^2\theta+(1+\cos\theta+\cot\frac{\theta}{2})^2)^{1/2}=\frac{2n}{\pi}+2+O(\frac1n)$.
@@ -183,7 +297,7 @@ e_7=t_{m-1}t_m,\ e_8=t_0t_1,\ e_9=b_0b_1,\ e_{10}=b_mb_{m+1},\ e_{11}=t_mt_{m+1}
 \]
 and no face is revisited at distance two, because $S_{m-1}\ne S_{n-1}$, $S_{n-1}\ne S_m$, $S_{m-1}\ne S_0$ and $S_0\ne S_m$ for $m\ge2$. So $F_m$ is a face sequence, and $b_0$ lies on its first and last face.
 
-Write $s=\sin\theta$, $c=\cos\theta$, $\kappa=\cot\theta$, $\sigma=\sin2\theta$, $\gamma=\cos2\theta$; note $s\kappa=c$, $\sigma=2sc$, $\gamma=1-2s^2$. Since $n$ is even, $B$ and $T$ are centrally symmetric, $b_{k+m}$ is opposite to $b_k$ and $t_{k+m}$ to $t_k$, and the distance between opposite edges is $\kappa$. Put $A=b_0=(0,0)$ and $b_{n-1}=(1,0)$. Then $B$ lies above its edge $b_0b_{n-1}$, and its opposite edge is $b_{m-1}b_m$ with $b_{m-1}=(0,\kappa)$, $b_m=(1,\kappa)$.
+Write $\kappa=\cot\theta$, $\sigma=\sin2\theta$, $\gamma=\cos2\theta$ (Figure~\ref{fig:O}, right); note $\sigma\kappa=1+\gamma$ and $(1-\gamma)\kappa=\sigma$. Since $n$ is even, $B$ and $T$ are centrally symmetric, $b_{k+m}$ is opposite to $b_k$ and $t_{k+m}$ to $t_k$, and the distance between opposite edges is $\kappa$. Put $A=b_0=(0,0)$ and $b_{n-1}=(1,0)$. Then $B$ lies above its edge $b_0b_{n-1}$, and its opposite edge is $b_{m-1}b_m$ with $b_{m-1}=(0,\kappa)$, $b_m=(1,\kappa)$.
 
 \begin{lemma}\label{lem:Fdev}
 In the development of $F_m$ with $A=(0,0)$ and $b_{n-1}=(1,0)$, the endpoints of the glued edges and $E$ are at the positions listed in Table~\ref{tab:Fdev}. In particular $D=E=\bigl(2+h\sigma,\;6\kappa+5h+h\gamma\bigr)$.
@@ -224,88 +338,39 @@ t_0-t_m=\sum_{j=0}^{m-1}e^{2\iu j\theta}=e^{\iu(m-1)\theta}\frac{\sin m\theta}{\
 so $t_0=(2+h\sigma,Y)$ and $t_1=t_0-(1,0)$. The edge $t_1t_0$ is horizontal, and from here on the faces are again stacked vertically: $S_0$ above $t_1t_0$; the third $B$, entered through $b_1b_0$ and left through the opposite edge $b_{m+1}b_m$, with $b_m$ opposite to $b_0$; $S_m$; the third $T$, entered through $t_mt_{m+1}$ and left through $t_1t_0$, with $t_0$ opposite to $t_m$; and $S_0$, which contains $E=b_0$.
 \end{proof}
 
-\begin{table}[ht]
-\centering
-\small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}lll@{}}
-\toprule
-edge & first endpoint: $s\,\Delta(D,v-A)$ & second endpoint: $s\,\Delta(D,v-A)$\\
-\midrule
-$e_1$ & $b_m$: $-4c-4sh$ & $b_{m-1}$: $2c+2sc^2h$\\
-$e_2$ & $t_m$: $-4c-2sh+2s^2ch^2$ & $t_{m-1}$: $2c+2(1+c^2)sh+2s^2ch^2$\\
-$e_3$ & $t_{n-1}$: $-2c-2s^3h+2s^2ch^2$ & $t_0$: $4c+2(\gamma+2)sh+2s^2ch^2$\\
-$e_4$ & $b_{n-1}$: $-2c+2sc^2h+4s^2ch^2$ & $b_0$: $4c+4(1+c^2)sh+4s^2ch^2$\\
-$e_5$ & $b_{m+1}$: $-2c(1+2\gamma)+2s(3s^2-1)h+4s^2ch^2$ & $b_m$: $4sc^2h+4s^2ch^2$\\
-$e_6$ & $t_m$: $2s(2s^2-3)h-6s^2ch^2$ & $b_m$: $4sc^2h+4s^2ch^2$\\
-$e_7$ & $t_m$: $2s(2s^2-3)h-6s^2ch^2$ & $t_{m-1}$: $2c(1+2\gamma)-6s^3h-6s^2ch^2$\\
-$e_8$ & $t_0$: $-4c+2s(2s^2-5)h-6s^2ch^2$ & $t_1$: $2c-2s(1+c^2)h-6s^2ch^2$\\
-$e_9$ & $b_0$: $-4c-4s(1+c^2)h-4s^2ch^2$ & $b_1$: $2c-2sc^2h-4s^2ch^2$\\
-$e_{10}$ & $b_{m+1}$: $-2c+2s(s^2-3)h-4s^2ch^2$ & $b_m$: $4c-4s^2ch^2$\\
-$e_{11}$ & $t_{m+1}$: $-2c-2s(1+c^2)h-2s^2ch^2$ & $t_m$: $4c+2sh-2s^2ch^2$\\
-$e_{12}$ & $t_0$: $-2sh-2s^2ch^2$ & $t_1$: $6c+2(1+c^2)sh-2s^2ch^2$\\
-\bottomrule
-\end{tabular}
-\caption{The $24$ sign values of $F_m$, multiplied by $s=\sin\theta$ ($c=\cos\theta$, $\gamma=\cos2\theta$).}
-\label{tab:Fvalues}
-\end{table}
-
-\begin{lemma}\label{lem:Fvalues}
-The sign values of $F_m$, multiplied by $s$, are those of Table~\ref{tab:Fvalues}.
+\begin{lemma}[the critical vertex]\label{lem:Fcrit}
+Let $D=(D_x,D_y)$ be as in Lemma~\ref{lem:Fdev}. The face sequence $F_m$ works on $P(n,h)$ if and only if the segment $AE$ passes to the right of the endpoint $t_1$ of $e_8$, that is, if and only if
+\begin{equation}\label{eq:Fcrit}
+D_x(2\kappa+3h)<D_y .
+\end{equation}
 \end{lemma}
 
 \begin{proof}
-Each entry follows from Lemma~\ref{lem:Fdev} by expanding $\Delta(D,v)=D_xv_y-D_yv_x$ and using $s\kappa=c$, $\sigma=2sc$, $\gamma=1-2s^2$, hence also $\sigma\kappa=2c^2=1+\gamma$. For example, for $v=b_m=(1+h\sigma,\,Y_{10})$ at $e_{10}$ we have $Y_{10}=D_y-2h-\kappa$, so
+The segment $AE$ rises from height $0$ to height $D_y$; at height $y$ its abscissa is $x(y)=D_xy/D_y$. Condition \eqref{eq:sep} asks that it passes between the two endpoints of every glued edge. By Table~\ref{tab:Fdev}, $t_1$ at $e_8$ has abscissa $D_x-1$ and lies $2\kappa+3h$ below $E$, so the segment passes to its right if and only if $D_x-x(Y)=D_x(2\kappa+3h)/D_y<1$, which is \eqref{eq:Fcrit}. So \eqref{eq:Fcrit} is necessary. Suppose that it holds; it says that the segment moves sideways by less than $1$ while it rises by $2\kappa+3h$.
+
+\emph{The first column.} The edges $e_1,\dots,e_4$ are horizontal, reach from abscissa $0$ to $1$, and lie at heights $0<y\le2\kappa+2h$; there $0<x(y)<1$.
+
+\emph{The last column.} The edges $e_8,\dots,e_{12}$ are horizontal, reach from abscissa $D_x-1$ to $D_x$, and lie at most $2\kappa+3h$ below $E$; there $0<D_x-x(y)<1$.
+
+\emph{The turn.} The endpoints of $e_5,e_6,e_7$ are $b_m=(1,3\kappa+2h)$, $t_m=(D_x-1,D_y-3\kappa-3h)$, $b_{m+1}=b_m+(\gamma,-\sigma)$ and $t_{m-1}=t_m-(\gamma,-\sigma)$. Since $\sigma\kappa=1+\gamma$,
 \[
-\Delta(D,b_m)=D_xY_{10}-D_y(1+h\sigma)=Y_{10}-(2h+\kappa)(1+h\sigma)=4\kappa+h(1+\gamma-\sigma\kappa)-2h^2\sigma=4\kappa-2h^2\sigma,
+D_x(3\kappa+2h)-D_y=2(1+\gamma)h+2\sigma h^2>0 ,
 \]
-and $s$ times this is $4c-4s^2ch^2$.
+so the abscissa of the segment is more than $1$ at the height of $b_m$, and since $D_x(3\kappa+3h)>D_y$ as well, it is less than $D_x-1$ at the height of $t_m$: the segment passes to the right of $b_m$ and to the left of $t_m$. At the height $3\kappa+2h-\sigma$ of $b_{m+1}$ its abscissa is, by \eqref{eq:Fcrit}, less than $(3\kappa+2h-\sigma)/(2\kappa+3h)$, and at the height of $t_{m-1}$, which is $3\kappa+3h-\sigma$ below $E$, its distance from the vertical line through $E$ is less than $(3\kappa+3h-\sigma)/(2\kappa+3h)$. Both quotients are at most $1+\gamma$, because $(1+\gamma)(2\kappa+3h)=3\kappa+3h-\sigma+\gamma(\kappa+3h)$ and $\gamma\ge0$; the identity uses $\sigma=(1-\gamma)\kappa$. So the segment passes to the left of $b_{m+1}$ and to the right of $t_{m-1}$, and \eqref{eq:sep} holds at all twelve edges.
 \end{proof}
 
 \begin{theorem}\label{thm:F}
-Let $n=2m\ge4$ and $x=h\sin\theta$. The face sequence $F_m$ works on $P(n,h)$ if and only if
+Let $n=2m\ge4$. The face sequence $F_m$ works on $P(n,h)$ if and only if $0<h<h_F(n)$, where
 \[
-\begin{array}{ll}
-C_2:\ cx^2-x-2c<0, & C_3:\ cx^2-s^2x-c<0,\\
-C_4:\ 2x^2+cx-1<0, & C_5:\ 4cx^2+2(3s^2-1)x-2c(1+2\gamma)<0,\\
-C_7:\ 3cx^2+3s^2x-c(1+2\gamma)<0, & C_8:\ 3cx^2+(1+c^2)x-c<0,\\
-C_{10}:\ x<1, & C_{12}:\ cx^2-(1+c^2)x-3c<0.
-\end{array}
+h_F(n)=\frac{x_F}{\sin(\pi/n)},\qquad x_F=\frac{\sqrt{(1+c^2)^2+12c^2}-(1+c^2)}{6c},\qquad c=\cos\frac\pi n .
 \]
-Consequently $F_m$ works if and only if $0<h<h_F(n)$, where
-\[
-h_F(n)=\frac{x_8}{\sin(\pi/n)},\qquad x_8=\frac{\sqrt{(1+c^2)^2+12c^2}-(1+c^2)}{6c}
-\]
-is the positive root of the quadratic in $C_8$. The function $h_F$ satisfies $h_F(n)>0.3316\,n/\pi$ for $n\ge6$ and $h_F(n)=\frac{n}{3\pi}+O(\frac1n)$; for example $h_F(4)=0.457427\ldots$, $h_F(6)=0.663225\ldots$, $h_F(8)=0.869677\ldots$, $h_F(10)=1.078010\ldots$
+The function $h_F$ satisfies $h_F(n)>0.3316\,n/\pi$ for $n\ge6$ and $h_F(n)=\frac{n}{3\pi}+O(\frac1n)$; for example $h_F(4)=0.457427\ldots$, $h_F(6)=0.663225\ldots$, $h_F(8)=0.869677\ldots$, $h_F(10)=1.078010\ldots$
 \end{theorem}
 
 \begin{proof}
-Let $h>0$. Since $2s^2-3$, $2s^2-5$ and $s^2-3$ are negative and $\gamma+2$ is positive, all coefficients of the following fourteen entries of Table~\ref{tab:Fvalues} (twelve distinct values: $e_5,e_6$ share $b_m$ and $e_6,e_7$ share $t_m$) have one sign, and so do the values: the first values of $e_1,e_6,e_7,e_8,e_9,e_{10},e_{11},e_{12}$ are negative, and the second values of $e_1,e_2,e_3,e_4,e_5,e_6$ are positive. So \eqref{eq:sep} holds at $e_1$ and $e_6$, and at each of the other ten edges it holds if and only if the remaining endpoint has the sign opposite to that of the fixed one. Dividing by the indicated constant and substituting $x=sh$, these ten requirements give the conditions of the theorem:
-\[
-\begin{array}{@{}ll@{}}
-C_2: & \text{first value of $e_2$ negative (divide by $2$), second value of $e_{11}$ positive (divide by $-2$)};\\
-C_3: & \text{first value of $e_3$ negative (divide by $2$)};\\
-C_4: & \text{first value of $e_4$ negative (divide by $2c$), second value of $e_9$ positive (divide by $-2c$)};\\
-C_5: & \text{first value of $e_5$ negative};\\
-C_7: & \text{second value of $e_7$ positive (divide by $-2$)};\\
-C_8: & \text{second value of $e_8$ positive (divide by $-2$)};\\
-C_{10}: & \text{second value of $e_{10}$ positive (divide by $4c$)};\\
-C_{12}: & \text{second value of $e_{12}$ positive (divide by $-2$)}.
-\end{array}
-\]
-This proves the first statement.
+With $D$ from Lemma~\ref{lem:Fdev} and $\sigma\kappa=1+\gamma$, condition \eqref{eq:Fcrit} reads $3\sigma h^2+(3+\gamma)h-2\kappa<0$. In terms of $x=h\sin\theta$ this is $Q(x)=3cx^2+(1+c^2)x-c<0$, which holds for $0<x<x_F$, where $x_F$ is the positive root of $Q$. This proves the first statement.
 
-Each $C_k$ with $k\ne10$ is a quadratic inequality in $x$ whose left-hand side has positive leading coefficient and negative value at $x=0$ (note $1+2\gamma>0$ for $n\ge4$), so it holds exactly for $0<x<x_k$, where $x_k$ is its positive root; put $x_{10}=1$. We show $x_8<x_k$ for $k\ne8$. Let $n\ge6$, so $c\ge\sqrt3/2$ and $s^2\le\frac14$. Writing $Q_k$ for the left-hand side of $C_k$, we have $Q_8(\frac13)=\frac13(1-c)^2>0$, so $x_8<\frac13$. At $x=\frac13$ every other $Q_k$ is negative (for $Q_5$ and $Q_7$ use $1+2\gamma=3-4s^2$):
-\[
-\begin{aligned}
-&Q_2=\tfrac{c}{9}-\tfrac13-2c,\qquad Q_3=\tfrac{c}{9}-\tfrac{s^2}{3}-c,\qquad Q_4=\tfrac{c}{3}-\tfrac79,\\
-&Q_5=8cs^2+2s^2-\tfrac{50}{9}c-\tfrac23\le 2+\tfrac12-\tfrac{25\sqrt3}{9}-\tfrac23<0, \\
-&Q_7=s^2(1+4c)-\tfrac{8c}{3}\le\tfrac54-\tfrac{4}{\sqrt3}<0,
-\end{aligned}
-\]
-and $C_{10}$, $C_{12}$ hold at $x=\frac13$ trivially. A convex quadratic that is negative at $0$ and at $\frac13$ is negative on $[0,\frac13]$, so $x_k>\frac13>x_8$. For $n=4$ we have $c=s=1/\sqrt2$ and $\gamma=0$, $C_7$ and $C_8$ coincide, and the positive roots are $x_2=2.288\ldots$, $x_3=1.414\ldots$, $x_4=x_5=0.552\ldots$, $x_7=x_8=0.32344\ldots$, $x_{10}=1$, $x_{12}=3.091\ldots$ Hence in all cases $F_m$ works if and only if $sh<x_8$.
-
-For the bounds, $\partial Q_8/\partial c=3x^2+2cx-1\le0$ for $0<x\le\frac13$ and $\partial Q_8/\partial x>0$ for $x>0$, so $x_8$ increases with $c$. At $c=\sqrt3/2$ one finds $x_8=(\sqrt{193}-7)/(12\sqrt3)$, which exceeds $0.3316$ because $(7+0.3316\cdot12\sqrt3)^2<193$. Hence $x_8>0.3316$ for $n\ge6$ and $h_F(n)>0.3316/\sin\frac{\pi}{n}>0.3316\,n/\pi$. As $n\to\infty$, $c=1-O(n^{-2})$, so $x_8=\frac13-O(n^{-2})$ and $h_F(n)=\frac{n}{3\pi}+O(\frac1n)$.
+For the bounds, $Q(\frac13)=\frac13(1-c)^2>0$, so $x_F<\frac13$. For $0<x\le\frac13$ we have $\partial Q/\partial c=3x^2+2cx-1\le0$ and $\partial Q/\partial x>0$, so $x_F$ increases with $c$. At $c=\sqrt3/2$ one finds $x_F=(\sqrt{193}-7)/(12\sqrt3)$, which exceeds $0.3316$ because $(7+0.3316\cdot12\sqrt3)^2<193$. Hence $h_F(n)>0.3316/\sin\frac{\pi}{n}>0.3316\,n/\pi$ for $n\ge6$. As $n\to\infty$, $c=1-O(n^{-2})$, so $x_F=\frac13-O(n^{-2})$ and $h_F(n)=\frac{n}{3\pi}+O(\frac1n)$.
 \end{proof}
 
 \section{Large heights}\label{sec:large}
@@ -649,7 +714,7 @@ The computer-assisted parts of the proof are Proposition~\ref{prop:chains} and P
 
 \paragraph{Shortest connections.} The search of Section~\ref{sec:shortest} is not part of the proof of Theorem~\ref{thm:main}; the list of the connections it finds and the program that certifies each of them are included in the supplementary material.
 
-\paragraph{Formal verification.} The supplementary material also contains a formalization in Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}. It takes the vertex positions of the developments, as written in this paper, as definitions and proves from them the sign analyses and inequalities of Proposition~\ref{prop:O}, Lemma~\ref{lem:Fvalues}, Theorem~\ref{thm:F}, Theorem~\ref{thm:G}, Proposition~\ref{prop:K}, Corollary~\ref{cor:large}, Lemma~\ref{lem:glue}, Proposition~\ref{prop:tri} and Proposition~\ref{prop:boxexist} and of the unit-height family of Section~\ref{sec:remarks}. The Lean kernel also repeats the finite computation of Proposition~\ref{prop:box2} for the cube and the $1\times1\times2$ box; the permutation tables of the cover $X$ are data produced by our program. Not formalized are Lemma~\ref{lem:criterion}, the developments themselves (in particular Lemma~\ref{lem:Fdev}), Proposition~\ref{prop:chains}, the fact that the tables describe the cover, and the reduction of Section~\ref{sec:boxes}.
+\paragraph{Formal verification.} The supplementary material also contains a formalization in Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}. It takes the vertex positions of the developments, as written in this paper, as definitions and proves from them the sign analyses and inequalities of Proposition~\ref{prop:O}, Lemma~\ref{lem:Fcrit}, Theorem~\ref{thm:F}, Theorem~\ref{thm:G}, Proposition~\ref{prop:K}, Corollary~\ref{cor:large}, Lemma~\ref{lem:glue}, Proposition~\ref{prop:tri} and Proposition~\ref{prop:boxexist} and of the unit-height family of Section~\ref{sec:remarks}. The Lean kernel also repeats the finite computation of Proposition~\ref{prop:box2} for the cube and the $1\times1\times2$ box; the permutation tables of the cover $X$ are data produced by our program. Not formalized are Lemma~\ref{lem:criterion}, the developments themselves (in particular Lemma~\ref{lem:Fdev}), Proposition~\ref{prop:chains}, the fact that the tables describe the cover, and the reduction of Section~\ref{sec:boxes}.
 
 The supplementary README lists, for each computer-assisted statement of the paper, the program, the command that runs it and the expected output.
 

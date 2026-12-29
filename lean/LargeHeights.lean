@@ -429,7 +429,7 @@ theorem cor_large (n : ℕ) (hn : 4 ≤ n) (h : ℝ) (hh : (n - 1 : ℝ) * sin (
 
 /-! ## Proposition 7.1: boxes (`n = 4`, `σ = 1`, `γ = 0`) -/
 
-/-- `h_F(4) = x_8 / sin(π/4) = (√33 - 3)/6`, where `x_8` is the formula of Theorem 3.4
+/-- `h_F(4) = x_F / sin(π/4) = (√33 - 3)/6`, where `x_F` is the formula of Theorem 3.4
 with `c = cos(π/4)`. -/
 theorem hF4_eq :
     let c := cos (π / 4)

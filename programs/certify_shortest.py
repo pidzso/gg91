@@ -6,7 +6,7 @@ For every connection listed in FILE the face list is developed exactly by prism.
 code with the search, and Lemma 2.1 is checked exactly at h = 1 (exact zero test of every sign value,
 interval arithmetic for the sign of the nonzero ones); |D| is computed and compared with the listed
 length.  Then, for each n, the shortest certified length and the face lists that realise it are
-compared with Table 5 of the paper (length rounded to six decimals, the listed face sequence, the bound
+compared with Table 4 of the paper (length rounded to six decimals, the listed face sequence, the bound
 L_n); for n = 3, 6, 8, 12 the exact value of |D|^2 given in the paper is checked exactly, and for odd n >= 5
 the length is compared with the closed form of Proposition 3.1.  For n = 3 the connections of length at
 most 10 are counted and compared with Computational result 9.1.
@@ -22,7 +22,7 @@ import prism
 
 mpmath.mp.prec = 100
 
-# Table 5 of the paper: n -> (length to six decimals, face sequence listed, L_n)
+# Table 4 of the paper: n -> (length to six decimals, face sequence listed, L_n)
 PAPER = {
     3: ('4.146824', 'S0,S1,S2,T,S0', 40),
     5: ('4.921924', 'B,S2,T,S0', 12),

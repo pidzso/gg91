@@ -46,23 +46,8 @@ theorem neg_mul_lt_iff {a b : ℝ} (ha : a < 0) : a * b < 0 ↔ 0 < b := by
   · intro h; by_contra hb; push Not at hb; nlinarith
   · intro hb; nlinarith
 
-theorem pos_mul_lt_iff {a b : ℝ} (ha : 0 < a) : a * b < 0 ↔ b < 0 := by
-  constructor
-  · intro h; by_contra hb; push Not at hb; nlinarith
-  · intro hb; nlinarith
-
 theorem mul_neg_lt_iff {a b : ℝ} (hb : b < 0) : a * b < 0 ↔ 0 < a := by
   rw [mul_comm]; exact neg_mul_lt_iff hb
-
-theorem mul_pos_lt_iff {a b : ℝ} (hb : 0 < b) : a * b < 0 ↔ a < 0 := by
-  rw [mul_comm]; exact pos_mul_lt_iff hb
-
-/-- Condition (1) is unchanged when both sign values are multiplied by `s > 0`. -/
-theorem sep_iff {s u v U V : ℝ} (hs : 0 < s) (hu : s * u = U) (hv : s * v = V) :
-    u * v < 0 ↔ U * V < 0 := by
-  rw [← hu, ← hv, show s * u * (s * v) = s ^ 2 * (u * v) by ring]
-  have : 0 < s ^ 2 := by positivity
-  exact (pos_mul_lt_iff this).symm
 
 /-! ## Proposition 3.1: the family `O`, odd `n` -/
 
@@ -77,7 +62,7 @@ def WorksO (s c η h : ℝ) : Prop :=
     Δ (OD s c η h) (-1 / 2, η + h) * Δ (OD s c η h) (1 / 2, η + h) < 0 ∧
     Δ (OD s c η h) (0, 2 * η + h) * Δ (OD s c η h) (-c, 2 * η + h - s) < 0
 
-/-- The six sign values of the proof of Proposition 3.1. -/
+/-- The six sign values of `O`. -/
 theorem O_values {s c η h : ℝ} (hη : 2 * s * η = 1 + c) (hu : s ^ 2 + c ^ 2 = 1) :
     Δ (OD s c η h) (-1 / 2, η) = η ∧
     Δ (OD s c η h) (1 / 2, η) = -h * s * η - (h * (1 + c) + 2 * η) / 2 ∧
@@ -161,7 +146,7 @@ def FD (s c h κ : ℝ) : ℝ × ℝ :=
   (2 + h * (2 * s * c), 6 * κ + 5 * h + h * (1 - 2 * s ^ 2))
 
 /-- `F_m` works: condition (1) at the twelve glued edges `e_1, …, e_12`, with the positions of
-Table 1 (first and second endpoint as in Table 2). -/
+Table 1. -/
 def WorksF (s c h κ : ℝ) : Prop :=
   Δ (FD s c h κ) (1, κ) * Δ (FD s c h κ) (0, κ) < 0 ∧
   Δ (FD s c h κ) (1, κ + h) * Δ (FD s c h κ) (0, κ + h) < 0 ∧
@@ -176,194 +161,150 @@ def WorksF (s c h κ : ℝ) : Prop :=
   Δ (FD s c h κ) (2 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2)) + 2 * h + κ) * Δ (FD s c h κ) (1 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2)) + 2 * h + κ) < 0 ∧
   Δ (FD s c h κ) (2 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2)) + 2 * h + 2 * κ) * Δ (FD s c h κ) (1 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2)) + 2 * h + 2 * κ) < 0
 
-/-- **Lemma 3.3 (Table 2).** Given the positions of Table 1, `s · Δ(D, v)` equals the entry of
-Table 2 for each of the 24 endpoints (using `sκ = c` and `s² + c² = 1`). -/
-theorem F_values {s c h κ : ℝ} (hk : s * κ = c) (hu : s ^ 2 + c ^ 2 = 1) :
-    s * Δ (FD s c h κ) (1, κ) = -4*c-4*s*h ∧
-    s * Δ (FD s c h κ) (0, κ) = 2*c+2*s*c^2*h ∧
-    s * Δ (FD s c h κ) (1, κ + h) = -4*c-2*s*h+2*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (0, κ + h) = 2*c+2*(1+c^2)*s*h+2*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (1, 2 * κ + h) = -2*c-2*s^3*h+2*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (0, 2 * κ + h) = 4*c+2*((1 - 2 * s ^ 2)+2)*s*h+2*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (1, 2 * κ + 2 * h) = -2*c+2*s*c^2*h+4*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (0, 2 * κ + 2 * h) = 4*c+4*(1+c^2)*s*h+4*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (1 + (1 - 2 * s ^ 2), 3 * κ + 2 * h - (2 * s * c)) = -2*c*(1+2*(1 - 2 * s ^ 2))+2*s*(3*s^2-1)*h+4*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (1, 3 * κ + 2 * h) = 4*s*c^2*h+4*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (1 + h * (2 * s * c), 3 * κ + 2 * h + h * (1 - 2 * s ^ 2)) = 2*s*(2*s^2-3)*h-6*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (1, 3 * κ + 2 * h) = 4*s*c^2*h+4*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (1 + h * (2 * s * c), 3 * κ + 2 * h + h * (1 - 2 * s ^ 2)) = 2*s*(2*s^2-3)*h-6*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (1 + h * (2 * s * c) - (1 - 2 * s ^ 2), 3 * κ + 2 * h + h * (1 - 2 * s ^ 2) + (2 * s * c)) = 2*c*(1+2*(1 - 2 * s ^ 2))-6*s^3*h-6*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (2 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2))) = -4*c+2*s*(2*s^2-5)*h-6*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (1 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2))) = 2*c-2*s*(1+c^2)*h-6*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (2 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2)) + h) = -4*c-4*s*(1+c^2)*h-4*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (1 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2)) + h) = 2*c-2*s*c^2*h-4*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (2 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2)) + h + κ) = -2*c+2*s*(s^2-3)*h-4*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (1 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2)) + h + κ) = 4*c-4*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (2 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2)) + 2 * h + κ) = -2*c-2*s*(1+c^2)*h-2*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (1 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2)) + 2 * h + κ) = 4*c+2*s*h-2*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (2 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2)) + 2 * h + 2 * κ) = -2*s*h-2*s^2*c*h^2 ∧
-    s * Δ (FD s c h κ) (1 + h * (2 * s * c), (4 * κ + 2 * h + h * (1 - 2 * s ^ 2)) + 2 * h + 2 * κ) = 6*c+2*(1+c^2)*s*h-2*s^2*c*h^2 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp only [Δ, FD]
-  · linear_combination ((-4) + (2) * s * c * h) * hk + ((2) * s * h) * hu
-  · linear_combination ((2) + (2) * s * c * h) * hk
-  · linear_combination ((-4) + (2) * s * c * h) * hk + ((2) * s * h) * hu
-  · linear_combination ((2) + (2) * s * c * h) * hk
-  · linear_combination ((-2) + (4) * s * c * h) * hk + ((4) * s * h) * hu
-  · linear_combination ((4) + (4) * s * c * h) * hk + ((4) * s * h) * hu
-  · linear_combination ((-2) + (4) * s * c * h) * hk + ((2) * s * h) * hu
-  · linear_combination ((4) + (4) * s * c * h) * hk
-  · linear_combination ((-6) + (6) * s * c * h + (12) * s ^ 2) * hk + ((6) * s * h + (-4) * s ^ 3 * h) * hu
-  · linear_combination ((6) * s * c * h) * hk + ((2) * s * h) * hu
-  · linear_combination ((-6) * s * c * h) * hk + ((-6) * s * h) * hu
-  · linear_combination ((6) * s * c * h) * hk + ((2) * s * h) * hu
-  · linear_combination ((-6) * s * c * h) * hk + ((-6) * s * h) * hu
-  · linear_combination ((6) + (-6) * s * c * h + (-12) * s ^ 2) * hk + ((-6) * s * h + (4) * s ^ 3 * h) * hu
-  · linear_combination ((-4) + (-4) * s * c * h) * hk + ((-4) * s * h) * hu
-  · linear_combination ((2) + (-4) * s * c * h) * hk + ((-2) * s * h) * hu
-  · linear_combination ((-4) + (-4) * s * c * h) * hk
-  · linear_combination ((2) + (-4) * s * c * h) * hk + ((-2) * s * h) * hu
-  · linear_combination ((-2) + (-2) * s * c * h) * hk + ((-2) * s * h) * hu
-  · linear_combination ((4) + (-2) * s * c * h) * hk + ((-2) * s * h) * hu
-  · linear_combination ((-2) + (-2) * s * c * h) * hk
-  · linear_combination ((4) + (-2) * s * c * h) * hk + ((-2) * s * h) * hu
-  · ring
-  · linear_combination ((6)) * hk + ((-2) * s * h) * hu
+/-- The critical condition (2) of Lemma 3.3: `D_x (2κ + 3h) < D_y`, that is, the segment `AE`
+passes to the right of the endpoint `t_1` of `e_8`. -/
+def Fcrit (s c h κ : ℝ) : Prop :=
+  (FD s c h κ).1 * (2 * κ + 3 * h) < (FD s c h κ).2
 
-/-- The eight conditions of Theorem 3.4, with `x = s h`, `γ = 1 - 2s²`. -/
-def Fconds (s c h : ℝ) : Prop :=
-  c * (s * h) ^ 2 - s * h - 2 * c < 0 ∧ c * (s * h) ^ 2 - s ^ 2 * (s * h) - c < 0 ∧
-    2 * (s * h) ^ 2 + c * (s * h) - 1 < 0 ∧
-    4 * c * (s * h) ^ 2 + 2 * (3 * s ^ 2 - 1) * (s * h) - 2 * c * (1 + 2 * (1 - 2 * s ^ 2)) < 0 ∧
-    3 * c * (s * h) ^ 2 + 3 * s ^ 2 * (s * h) - c * (1 + 2 * (1 - 2 * s ^ 2)) < 0 ∧
-    3 * c * (s * h) ^ 2 + (1 + c ^ 2) * (s * h) - c < 0 ∧ s * h < 1 ∧
-    c * (s * h) ^ 2 - (1 + c ^ 2) * (s * h) - 3 * c < 0
+/-- A horizontal edge from abscissa `0` to `1` at height `y > 0` (the first column,
+`e_1, …, e_4`): condition (1) holds if `X y < Y`. -/
+theorem first_column {X Y y : ℝ} (hX : 0 < X) (hy : 0 < y) (h1 : X * y < Y) :
+    Δ (X, Y) (1, y) * Δ (X, Y) (0, y) < 0 := by
+  simp only [Δ]
+  exact mul_neg_of_neg_of_pos (by linarith) (by nlinarith [mul_pos hX hy])
 
-/-- **Theorem 3.4, first statement.** For `s, c > 0`, `s² + c² = 1`, `sκ = c` and `h > 0`,
-`F_m` works iff `C_2, C_3, C_4, C_5, C_7, C_8, C_10, C_12` hold. -/
-theorem F_works {s c h κ : ℝ} (hs : 0 < s) (hc : 0 < c) (hk : s * κ = c)
-    (hu : s ^ 2 + c ^ 2 = 1) (hh : 0 < h) : WorksF s c h κ ↔ Fconds s c h := by
-  have hs1 : s ^ 2 ≤ 1 := by nlinarith
-  have hsh : 0 < s * h := mul_pos hs hh
-  have hsc : 0 < s ^ 2 * c * h ^ 2 := by positivity
-  -- the twelve endpoints of constant sign
-  have p1 : 0 < 2*c+2*s*c^2*h := by positivity
-  have p2 : 0 < 2*c+2*(1+c^2)*s*h+2*s^2*c*h^2 := by positivity
-  have p3 : 0 < 4*c+2*((1 - 2 * s ^ 2)+2)*s*h+2*s^2*c*h^2 := by
-    have h3 : 0 < (1 - 2 * s ^ 2) + 2 := by linarith
-    have := mul_pos (mul_pos (mul_pos (two_pos (α := ℝ)) h3) hs) hh
-    nlinarith
-  have p4 : 0 < 4*c+4*(1+c^2)*s*h+4*s^2*c*h^2 := by positivity
-  have p5 : 0 < 4*s*c^2*h+4*s^2*c*h^2 := by positivity
-  have n1 : -4*c-4*s*h < 0 := by nlinarith
-  have n6 : 2*s*(2*s^2-3)*h-6*s^2*c*h^2 < 0 := by nlinarith
-  have n8 : -4*c+2*s*(2*s^2-5)*h-6*s^2*c*h^2 < 0 := by nlinarith
-  have n9 : -4*c-4*s*(1+c^2)*h-4*s^2*c*h^2 < 0 := by nlinarith [mul_pos hsh (by positivity : (0:ℝ) < 1 + c^2)]
-  have n10 : -2*c+2*s*(s^2-3)*h-4*s^2*c*h^2 < 0 := by nlinarith
-  have n11 : -2*c-2*s*(1+c^2)*h-2*s^2*c*h^2 < 0 := by nlinarith [mul_pos hsh (by positivity : (0:ℝ) < 1 + c^2)]
-  have n12 : -2*s*h-2*s^2*c*h^2 < 0 := by nlinarith
-  have e10 : 0 < 4*c-4*s^2*c*h^2 ↔ s * h < 1 := by
-    rw [show 4*c-4*s^2*c*h^2 = 4*c*((1 - s*h)*(1 + s*h)) by ring]
-    constructor
-    · intro h1; by_contra h2; push Not at h2
-      have h3 : (1 - s*h)*(1 + s*h) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
-      have := mul_nonpos_of_nonneg_of_nonpos (by positivity : (0:ℝ) ≤ 4*c) h3
-      linarith
-    · intro h1; exact mul_pos (by positivity) (mul_pos (by linarith) (by linarith))
-  obtain ⟨a1, b1, a2, b2, a3, b3, a4, b4, a5, b5, a6, b6, a7, b7, a8, b8, a9, b9, a10, b10,
-    a11, b11, a12, b12⟩ := F_values (h := h) hk hu
-  unfold WorksF Fconds
-  rw [sep_iff hs a1 b1, sep_iff hs a2 b2, sep_iff hs a3 b3, sep_iff hs a4 b4, sep_iff hs a5 b5,
-    sep_iff hs a6 b6, sep_iff hs a7 b7, sep_iff hs a8 b8, sep_iff hs a9 b9, sep_iff hs a10 b10,
-    sep_iff hs a11 b11, sep_iff hs a12 b12]
-  clear a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 a7 b7 a8 b8 a9 b9 a10 b10 a11 b11 a12 b12
-  rw [neg_mul_lt_iff n1, mul_pos_lt_iff p2, mul_pos_lt_iff p3, mul_pos_lt_iff p4,
-    mul_pos_lt_iff p5, neg_mul_lt_iff n6, neg_mul_lt_iff n6, neg_mul_lt_iff n8, neg_mul_lt_iff n9,
-    neg_mul_lt_iff n10, neg_mul_lt_iff n11, neg_mul_lt_iff n12]
-  rw [e10]
-  clear p2 p3 p4 n1 n6 n8 n9 n10 n11 n12 e10 hsc hs1 hk
+/-- A horizontal edge from abscissa `X - 1` to `X`, at distance `d` below the end `(X, Y)` of the
+segment (the last column, `e_8, …, e_12`): condition (1) holds iff `X d < Y`. -/
+theorem last_column {X Y d : ℝ} (hX : 0 < X) (hd : 0 < d) :
+    Δ (X, Y) (X, Y - d) * Δ (X, Y) (X - 1, Y - d) < 0 ↔ X * d < Y := by
+  have h1 : Δ (X, Y) (X, Y - d) = -(X * d) := by simp only [Δ]; ring
+  have h2 : Δ (X, Y) (X - 1, Y - d) = Y - X * d := by simp only [Δ]; ring
+  rw [h1, h2, neg_mul_lt_iff (by linarith [mul_pos hX hd]), sub_pos]
+
+/-- **Lemma 3.3 (the critical vertex).** For `s, c > 0`, `s² + c² = 1`, `γ = 1 - 2s² ≥ 0`,
+`sκ = c` and `h > 0`: `F_m` works iff the critical condition holds. -/
+theorem F_critical {s c h κ : ℝ} (hs : 0 < s) (hc : 0 < c) (hk : s * κ = c)
+    (hu : s ^ 2 + c ^ 2 = 1) (hγ : 0 ≤ 1 - 2 * s ^ 2) (hh : 0 < h) :
+    WorksF s c h κ ↔ Fcrit s c h κ := by
+  have hκ : 0 < κ := by
+    by_contra hn; push Not at hn
+    nlinarith [mul_nonneg hs.le (neg_nonneg.2 hn)]
+  -- `σ = 2sc`, `γ = 1 - 2s²`, `σκ = 1 + γ`, `σ = κ(1 - γ)`, `D = (X, Y)`
+  obtain ⟨σ, hσ⟩ : ∃ σ, σ = 2 * s * c := ⟨_, rfl⟩
+  obtain ⟨γ, hγd⟩ : ∃ γ, γ = 1 - 2 * s ^ 2 := ⟨_, rfl⟩
+  have hσp : 0 < σ := by rw [hσ]; positivity
+  have hσκ : σ * κ = 1 + γ := by rw [hσ, hγd]; linear_combination (2 * c) * hk + 2 * hu
+  have hσγ : σ = κ * (1 - γ) := by rw [hσ, hγd]; linear_combination (-2 * s) * hk
+  unfold WorksF Fcrit FD
+  rw [← hσ, ← hγd]
+  rw [← hγd] at hγ
+  obtain ⟨X, hX⟩ : ∃ X, X = 2 + h * σ := ⟨_, rfl⟩
+  obtain ⟨Y, hY⟩ : ∃ Y, Y = 6 * κ + 5 * h + h * γ := ⟨_, rfl⟩
+  have hXp : 0 < X := by rw [hX]; positivity
+  -- the positions of the last column, seen from `E = (X, Y)`
+  have q8 : 4 * κ + 2 * h + h * γ = Y - (2 * κ + 3 * h) := by rw [hY]; ring
+  have q9 : 4 * κ + 2 * h + h * γ + h = Y - (2 * κ + 2 * h) := by rw [hY]; ring
+  have q10 : 4 * κ + 2 * h + h * γ + h + κ = Y - (κ + 2 * h) := by rw [hY]; ring
+  have q11 : 4 * κ + 2 * h + h * γ + 2 * h + κ = Y - (κ + h) := by rw [hY]; ring
+  have q12 : 4 * κ + 2 * h + h * γ + 2 * h + 2 * κ = Y - h := by rw [hY]; ring
+  have qx : 1 + h * σ = X - 1 := by rw [hX]; ring
+  rw [q12, q11, q10, q9, q8, qx, ← hX, ← hY]
   constructor
-  · rintro ⟨-, c2, c3, c4, c5, -, c7, c8, c9, c10, c11, c12⟩
-    refine ⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith, by nlinarith, by nlinarith,
-      c10, by nlinarith⟩
-  · rintro ⟨q2, q3, q4, q5, q7, q8, q10, q12⟩
-    refine ⟨p1, by nlinarith, by nlinarith, by nlinarith, by nlinarith, p5, by nlinarith,
-      by nlinarith, by nlinarith, q10, by nlinarith, by nlinarith⟩
+  · rintro ⟨-, -, -, -, -, -, -, h8, -⟩
+    exact (last_column hXp (by positivity)).1 h8
+  · intro hcr
+    -- less rise, less sideways motion
+    have low : ∀ y, y ≤ 2 * κ + 3 * h → X * y < Y := fun y hy =>
+      lt_of_le_of_lt (mul_le_mul_of_nonneg_left hy hXp.le) hcr
+    -- the turn
+    have key : X * (3 * κ + 2 * h) - Y = 2 * (1 + γ) * h + 2 * σ * h ^ 2 := by
+      rw [hX, hY]; linear_combination (3 * h) * hσκ
+    have key' : 0 < X * (3 * κ + 2 * h) - Y := by rw [key]; positivity
+    have hXh : 0 < X * h := mul_pos hXp hh
+    have five : X * (3 * κ + 3 * h - σ) < Y * (1 + γ) := by
+      have e : (1 + γ) * (2 * κ + 3 * h) = 3 * κ + 3 * h - σ + γ * (κ + 3 * h) := by
+        rw [hσγ]; ring
+      have a : X * (2 * κ + 3 * h) * (1 + γ) < Y * (1 + γ) :=
+        mul_lt_mul_of_pos_right hcr (by linarith)
+      have b : 0 ≤ X * (γ * (κ + 3 * h)) := by positivity
+      nlinarith
+    have vb : Δ (X, Y) (1, 3 * κ + 2 * h) = X * (3 * κ + 2 * h) - Y := by simp only [Δ]; ring
+    have vb1 : Δ (X, Y) (1 + γ, 3 * κ + 2 * h - σ) = X * (3 * κ + 2 * h - σ) - Y * (1 + γ) := by
+      simp only [Δ]
+    have vt : Δ (X, Y) (X - 1, 3 * κ + 2 * h + h * γ) = Y - X * (3 * κ + 3 * h) := by
+      simp only [Δ]; linear_combination (-X) * hY
+    have vt1 : Δ (X, Y) (X - 1 - γ, 3 * κ + 2 * h + h * γ + σ)
+        = Y * (1 + γ) - X * (3 * κ + 3 * h - σ) := by
+      simp only [Δ]; linear_combination (-X) * hY
+    have pb : 0 < Δ (X, Y) (1, 3 * κ + 2 * h) := by rw [vb]; exact key'
+    have nb : Δ (X, Y) (1 + γ, 3 * κ + 2 * h - σ) < 0 := by rw [vb1]; nlinarith
+    have nt : Δ (X, Y) (X - 1, 3 * κ + 2 * h + h * γ) < 0 := by rw [vt]; nlinarith
+    have pt : 0 < Δ (X, Y) (X - 1 - γ, 3 * κ + 2 * h + h * γ + σ) := by rw [vt1]; linarith
+    exact ⟨first_column hXp hκ (low _ (by linarith)),
+      first_column hXp (by positivity) (low _ (by linarith)),
+      first_column hXp (by positivity) (low _ (by linarith)),
+      first_column hXp (by positivity) (low _ (by linarith)),
+      mul_neg_of_neg_of_pos nb pb, mul_neg_of_neg_of_pos nt pb, mul_neg_of_neg_of_pos nt pt,
+      (last_column hXp (by positivity)).2 hcr,
+      (last_column hXp (by positivity)).2 (low _ (by linarith)),
+      (last_column hXp (by positivity)).2 (low _ (by linarith)),
+      (last_column hXp (by positivity)).2 (low _ (by linarith)),
+      (last_column hXp hh).2 (low _ (by linarith))⟩
 
-/-- `x_8 = (√((1+c²)² + 12c²) - (1+c²))/(6c)`, the positive root of `C_8`. -/
-def x8 (c : ℝ) : ℝ := (√((1 + c ^ 2) ^ 2 + 12 * c ^ 2) - (1 + c ^ 2)) / (6 * c)
+/-- `x_F = (√((1+c²)² + 12c²) - (1+c²))/(6c)`, the positive root of `Q`. -/
+def xF (c : ℝ) : ℝ := (√((1 + c ^ 2) ^ 2 + 12 * c ^ 2) - (1 + c ^ 2)) / (6 * c)
 
-theorem C8_iff {c x : ℝ} (hc : 0 < c) (hx : 0 < x) :
-    3 * c * x ^ 2 + (1 + c ^ 2) * x - c < 0 ↔ x < x8 c := by
+/-- `Q(x) = 3cx² + (1+c²)x - c` is negative iff `x < x_F` (for `x > 0`). -/
+theorem Q_neg_iff {c x : ℝ} (hc : 0 < c) (hx : 0 < x) :
+    3 * c * x ^ 2 + (1 + c ^ 2) * x - c < 0 ↔ x < xF c := by
   have := quad_neg_iff (p := 3 * c) (B := 1 + c ^ 2) (C := -c) (x := x) (by positivity)
     (by linarith) hx
   rw [show 3 * c * x ^ 2 + (1 + c ^ 2) * x - c = 3 * c * x ^ 2 + (1 + c ^ 2) * x + -c by ring, this]
-  unfold x8
+  unfold xF
   rw [show (1 + c ^ 2) ^ 2 - 4 * (3 * c) * -c = (1 + c ^ 2) ^ 2 + 12 * c ^ 2 by ring,
     show 2 * (3 * c) = 6 * c by ring, neg_add_eq_sub]
 
-/-- **Theorem 3.4, binding condition.** If moreover `c² ≥ 3/4` (`n ≥ 6`) or `c² = 1/2`
-(`n = 4`), the eight conditions hold iff `C_8` holds, i.e. iff `s h < x_8`. -/
-theorem F_binding {s c h : ℝ} (hs : 0 < s) (hc : 0 < c) (hu : s ^ 2 + c ^ 2 = 1) (hh : 0 < h)
-    (hcase : 3 / 4 ≤ c ^ 2 ∨ c ^ 2 = 1 / 2) : Fconds s c h ↔ s * h < x8 c := by
-  rw [← C8_iff hc (mul_pos hs hh)]
-  set x := s * h with hx_def
-  have hx : 0 < x := mul_pos hs hh
-  have hc1 : c ≤ 1 := by nlinarith
-  unfold Fconds
+/-- **Theorem 3.4 (algebra).** The critical condition holds iff `s h < x_F`. -/
+theorem Fcrit_iff {s c h κ : ℝ} (hs : 0 < s) (hc : 0 < c) (hk : s * κ = c)
+    (hu : s ^ 2 + c ^ 2 = 1) (hh : 0 < h) : Fcrit s c h κ ↔ s * h < xF c := by
+  rw [← Q_neg_iff hc (mul_pos hs hh)]
+  have e : s * ((FD s c h κ).1 * (2 * κ + 3 * h) - (FD s c h κ).2)
+      = 2 * (3 * c * (s * h) ^ 2 + (1 + c ^ 2) * (s * h) - c) := by
+    simp only [FD]
+    linear_combination (-2 + 4 * s * c * h) * hk + (2 * s * h) * hu
+  unfold Fcrit
   constructor
-  · rintro ⟨-, -, -, -, -, h8, -, -⟩; exact h8
-  · intro h8
-    have h13 : x < 1 / 3 := by
-      by_contra hn; push Not at hn
-      nlinarith [mul_le_mul hn hn (by norm_num) hx.le]
-    have hxx : x * x < x / 3 := by nlinarith
-    rcases hcase with hc2 | hc2
-    · have hs2 : s ^ 2 ≤ 1 / 4 := by linarith
-      have hc0 : 0.86 < c := by nlinarith
-      refine ⟨by nlinarith, by nlinarith, by nlinarith, ?_, ?_, h8, by linarith, by nlinarith⟩
-      · nlinarith [mul_pos hx hc, mul_le_mul_of_nonneg_left hs2 hc.le]
-      · nlinarith [mul_pos hx hc, mul_le_mul_of_nonneg_left hs2 hc.le,
-          mul_le_mul_of_nonneg_left hs2 hx.le]
-    · have hs2 : s ^ 2 = 1 / 2 := by linarith
-      have hc0 : 0.7 < c := by nlinarith
-      refine ⟨by nlinarith, by nlinarith, by nlinarith, ?_, ?_, h8, by linarith, by nlinarith⟩
-      · rw [hs2]; nlinarith [mul_pos hx hc]
-      · have : 3 * c * x ^ 2 + 3 * s ^ 2 * x - c * (1 + 2 * (1 - 2 * s ^ 2))
-            = 3 * c * x ^ 2 + (1 + c ^ 2) * x - c := by
-          linear_combination (3 * x + 4 * c) * hs2 - x * hc2
-        rw [this]; exact h8
+  · intro h1
+    have := mul_neg_of_pos_of_neg hs (sub_neg.2 h1)
+    linarith
+  · intro h1
+    by_contra h2; push Not at h2
+    have := mul_nonneg hs.le (sub_nonneg.2 h2)
+    linarith
 
-/-- `h_F(n) = x_8 / sin(π/n)` with `c = cos(π/n)` (Theorem 3.4). -/
-def hF (n : ℕ) : ℝ := x8 (cos (π / n)) / sin (π / n)
+/-- `h_F(n) = x_F / sin(π/n)` with `c = cos(π/n)` (Theorem 3.4). -/
+def hF (n : ℕ) : ℝ := xF (cos (π / n)) / sin (π / n)
 
-/-- **Theorem 3.4.** For `n = 4` or even `n ≥ 6` (the algebra needs only `n = 4` or
-`n ≥ 6`) and `h > 0`, `F_m` (positions of Table 1 with `s = sin(π/n)`, `c = cos(π/n)`,
-`κ = c/s`) works iff `h < h_F(n)`. -/
-theorem F_works_n (n : ℕ) (hn : n = 4 ∨ 6 ≤ n) {h : ℝ} (hh : 0 < h) :
+/-- **Theorem 3.4.** For `n ≥ 4` (parity is not used in the algebra) and `h > 0`, `F_m`
+(positions of Table 1 with `s = sin(π/n)`, `c = cos(π/n)`, `κ = c/s`) works iff `h < h_F(n)`. -/
+theorem F_works_n (n : ℕ) (hn : 4 ≤ n) {h : ℝ} (hh : 0 < h) :
     WorksF (sin (π / n)) (cos (π / n)) h (cos (π / n) / sin (π / n)) ↔ h < hF n := by
-  have hn' : (4 : ℝ) ≤ n := by rcases hn with rfl | hn <;> [norm_num; exact_mod_cast (by omega : 4 ≤ n)]
+  have hn' : (4 : ℝ) ≤ n := by exact_mod_cast hn
   have hθ : 0 < π / n := by positivity
   have hθ4 : π / n ≤ π / 4 := div_le_div_of_nonneg_left pi_pos.le (by norm_num) hn'
   have hs : 0 < sin (π / n) := sin_pos_of_pos_of_lt_pi hθ (by linarith [pi_pos])
   have hc : 0 < cos (π / n) := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], by linarith [pi_pos]⟩
   have hu := sin_sq_add_cos_sq (π / n)
   have hk : sin (π / n) * (cos (π / n) / sin (π / n)) = cos (π / n) := by field_simp
-  have hcase : 3 / 4 ≤ cos (π / n) ^ 2 ∨ cos (π / n) ^ 2 = 1 / 2 := by
-    rcases hn with rfl | hn
-    · right; push_cast; rw [cos_pi_div_four, div_pow, Real.sq_sqrt (by norm_num)]; norm_num
-    · left
-      have hn6 : (6 : ℝ) ≤ n := by exact_mod_cast hn
-      have h6 : π / n ≤ π / 6 := div_le_div_of_nonneg_left pi_pos.le (by norm_num) hn6
-      have : cos (π / 6) ≤ cos (π / n) :=
-        cos_le_cos_of_nonneg_of_le_pi hθ.le (by linarith [pi_pos]) h6
-      rw [cos_pi_div_six] at this
-      have h3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-      nlinarith [Real.sqrt_nonneg 3]
-  rw [F_works hs hc hk hu hh, F_binding hs hc hu hh hcase, hF, lt_div_iff₀ hs, mul_comm]
+  have hγ : 0 ≤ 1 - 2 * sin (π / n) ^ 2 := by
+    have h2 : 0 ≤ cos (2 * (π / n)) :=
+      cos_nonneg_of_mem_Icc ⟨by linarith [pi_pos], by linarith [pi_pos]⟩
+    rw [cos_two_mul] at h2; linarith
+  rw [F_critical hs hc hk hu hγ hh, Fcrit_iff hs hc hk hu hh, hF, lt_div_iff₀ hs, mul_comm]
 
-/-- `x_8 > 0.3316` for `c² ≥ 3/4`, `c ≤ 1` (proof of Theorem 3.4). -/
-theorem x8_gt {c : ℝ} (hc2 : 3 / 4 ≤ c ^ 2) (hc0 : 0 < c) (hc1 : c ≤ 1) : 0.3316 < x8 c := by
-  rw [← C8_iff hc0 (by norm_num)]
+/-- `x_F > 0.3316` for `c² ≥ 3/4`, `c ≤ 1` (proof of Theorem 3.4). -/
+theorem xF_gt {c : ℝ} (hc2 : 3 / 4 ≤ c ^ 2) (hc0 : 0 < c) (hc1 : c ≤ 1) : 0.3316 < xF c := by
+  rw [← Q_neg_iff hc0 (by norm_num)]
   have ha : 0.8660254 ≤ c := by nlinarith
   nlinarith [mul_nonneg (sub_nonneg.2 ha) (sub_nonneg.2 hc1)]
 
@@ -416,7 +357,7 @@ theorem glue_even (n : ℕ) (hn : 60 ≤ n) : (n - 1 : ℝ) * sin (2 * π / n) <
     rw [cos_pi_div_six] at this
     have h3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
     nlinarith [Real.sqrt_nonneg 3]
-  have hx := x8_gt hc2 hc (cos_le_one _)
+  have hx := xF_gt hc2 hc (cos_le_one _)
   have h1 : 0.3316 * n / π < hF n := by
     unfold hF
     rw [div_lt_div_iff₀ hp' hs]
@@ -442,11 +383,12 @@ end GG91.Small
 #print axioms GG91.Small.O_values
 #print axioms GG91.Small.O_works
 #print axioms GG91.Small.O_works_n
-#print axioms GG91.Small.F_values
-#print axioms GG91.Small.F_works
-#print axioms GG91.Small.C8_iff
-#print axioms GG91.Small.F_binding
+#print axioms GG91.Small.first_column
+#print axioms GG91.Small.last_column
+#print axioms GG91.Small.F_critical
+#print axioms GG91.Small.Q_neg_iff
+#print axioms GG91.Small.Fcrit_iff
 #print axioms GG91.Small.F_works_n
-#print axioms GG91.Small.x8_gt
+#print axioms GG91.Small.xF_gt
 #print axioms GG91.Small.glue_odd
 #print axioms GG91.Small.glue_even

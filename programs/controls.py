@@ -74,8 +74,8 @@ def anchors():
             m = n // 2
             F = prism.parse_sequence(n, 'B,S%d,T,S%d,B,S%d,S%d,T,S0,B,S%d,T,S0' % (m - 1, n - 1, m, m - 1, m))
             c = mpmath.cos(mpmath.pi / n)
-            x8 = (mpmath.sqrt((1 + c * c) ** 2 + 12 * c * c) - (1 + c * c)) / (6 * c)
-            hF = float(x8 / mpmath.sin(mpmath.pi / n))
+            xF = (mpmath.sqrt((1 + c * c) ** 2 + 12 * c * c) - (1 + c * c)) / (6 * c)
+            hF = float(xF / mpmath.sin(mpmath.pi / n))
             ok, why = prism.certify(n, F, 1e-3, hF * (1 - 1e-9))
             check('F_%d works on [0.001, (1-1e-9) h_F] for n=%d (h_F = %.12f)' % (m, n, hF), ok, why)
             ok, why = prism.works_at(n, F, Fraction(hF * (1 + 1e-9)))
