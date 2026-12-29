@@ -598,6 +598,8 @@ The box $P(4,h)$ has a closed saddle connection for every $h\in(0,1)\cup(1,2)\cu
 By Theorem~\ref{thm:F} with $m=2$, the face sequence $F_2=B,S_1,T,S_3,B,S_2,S_1,T,S_0,B,S_2,T,S_0$ works for $0<h<h_F(4)=0.4574\ldots$ The criteria above give: $K(1,2)$ works for $\sqrt2-1<h<1$; $G(2,2)$ for $1<h<2$; $G(1,7)$ for $2<h<\sqrt7$; $K(3,4)$ for $\sqrt{10}-1<h<3$; $G(2,6)$ for $\frac12(\sqrt{41}-1)<h<2\sqrt3$; and $G(1,c)$, $c\equiv3\pmod4$, for $h^2<c<h^2+h+1$. For $h>3$ the last interval has length $h+1>4$ and contains such a $c$. Since $\sqrt2-1<0.4574$, $\sqrt{10}-1<\sqrt7$, $\frac12(\sqrt{41}-1)<3<2\sqrt3$, these ranges cover $(0,1)\cup(1,2)\cup(2,\infty)$.
 \end{proof}
 
+For $1<h<2$ such a connection is already noted in \cite{QC}, and connections for $\sqrt2-1<h<1$ and $1<h<2$ are listed in \cite{Ya}. Both papers study simple closed quasigeodesics; those that pass through exactly one vertex are the closed saddle connections that do not cross themselves and leave an angle of at most $\pi$ on each side at the vertex.
+
 \begin{proposition}[computer-assisted]\label{prop:box2}
 The surface of the $1\times1\times2$ box $P(4,2)$ has no closed saddle connection. The same computation shows that the cube $P(4,1)$ has none.
 \end{proposition}
@@ -731,6 +733,7 @@ The author reports there are no competing interests to declare.
 The programs, the data and the Lean files for the computer-assisted and formally verified parts of the paper, together with README files that explain how to run them, are available as supplementary material at \url{https://github.com/pidzso/gg91}.
 
 \begin{thebibliography}{99}
+\bibitem{QC} MIT CompGeom Group, H.~A. Akitaya, E.~D. Demaine, A. Hesterberg, T.~C. Hull, A. Lubiw, J. Lynch, K. Mundilova, C. Nara, J. O'Rourke, F. Stock, J. Tkadlec and R. Uehara, Quasigeodesics on the cube, in: \emph{Proceedings of the 37th Canadian Conference on Computational Geometry (CCCG 2025)}, 2025. arXiv:2503.10376.
 \bibitem{AA} J.~S. Athreya and D. Aulicino, A trajectory from a vertex to itself on the dodecahedron, \emph{Amer. Math. Monthly} \textbf{126} (2019), no.~2, 161--162. doi:10.1080/00029890.2019.1538475.
 \bibitem{AAH} J.~S. Athreya, D. Aulicino and W.~P. Hooper, Platonic solids and high genus covers of lattice surfaces, with an appendix by A. Randecker, \emph{Experiment. Math.} \textbf{31} (2022), no.~3, 847--877. doi:10.1080/10586458.2020.1712564.
 \bibitem{DDTY} D. Davis, V. Dods, C. Traub and J. Yang, Geodesics on the regular tetrahedron and the cube, \emph{Discrete Math.} \textbf{340} (2017), no.~1, 3183--3196. doi:10.1016/j.disc.2016.07.004.
@@ -741,6 +744,7 @@ The programs, the data and the Lean files for the computer-assisted and formally
 \bibitem{mpmath} The mpmath development team, mpmath: a Python library for arbitrary-precision floating-point arithmetic (version 1.3.0), 2023, \url{https://mpmath.org/}.
 \bibitem{Sch} G. Schmith\"usen, An algorithm for finding the Veech group of an origami, \emph{Experiment. Math.} \textbf{13} (2004), no.~4, 459--472. doi:10.1080/10586458.2004.10504555.
 \bibitem{Tr} S. Troubetzkoy, Vertex to vertex geodesics on Platonic solids, \emph{Amer. Math. Monthly} \textbf{130} (2023), no.~4, 379--382. doi:10.1080/00029890.2023.2172298.
+\bibitem{Ya} H. Yang, How many straight loops fit around a solid?, preprint, Zenodo (2026). doi:10.5281/zenodo.25663726.
 \end{thebibliography}
 
 \end{document}
